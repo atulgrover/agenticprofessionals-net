@@ -2,10 +2,13 @@ package ibc
 
 import (
 	"bytes"
+	"context"
 	"database/sql"
 	"encoding/json"
+	"fmt"
 	"log"
 	"net/http"
+	"regexp"
 	"strings"
 	"sync"
 	"time"
@@ -194,11 +197,16 @@ func (s *ForumService) seedFallbackQuestions() {
 	s.fallbackAnswers[3] = []ForumAnswer{a3}
 }
 
-// HandleListQuestions handles GET /api/forum/questions
+// HandleListQuestions handles GET /api/forum/questions and POST /api/forum/questions
 func (s *ForumService) HandleListQuestions(w http.ResponseWriter, r *http.Request) {
 	enableCORS(w)
 	if r.Method == http.MethodOptions {
 		w.WriteHeader(http.StatusNoContent)
+		return
+	}
+
+	if r.Method == http.MethodPost {
+		s.HandleCreateQuestion(w, r)
 		return
 	}
 
@@ -405,4 +413,173 @@ func (s *ForumService) queryQuestionDetailFromDB(slug string) (*ForumQuestion, [
 	}
 	q.AnswerCount = len(answers)
 	return &q, answers, nil
+}
+
+// HandleCreateQuestion creates a new forum question, synthesizes LightRAG answer, and persists it.
+func (s *ForumService) HandleCreateQuestion(w http.ResponseWriter, r *http.Request) {
+	var req struct {
+		Title            string   `json:"title"`
+		Content          string   `json:"content"`
+		StakeholderTrack string   `json:"stakeholder_track"`
+		Tags             []string `json:"tags"`
+		AuthorName       string   `json:"author_name"`
+		AuthorRole       string   `json:"author_role"`
+		Workspace        string   `json:"workspace"`
+	}
+
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusBadRequest)
+		json.NewEncoder(w).Encode(map[string]any{"success": false, "error": "Invalid JSON: " + err.Error()})
+		return
+	}
+
+	title := strings.TrimSpace(req.Title)
+	if title == "" {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusBadRequest)
+		json.NewEncoder(w).Encode(map[string]any{"success": false, "error": "Question title is required"})
+		return
+	}
+
+	content := strings.TrimSpace(req.Content)
+	if content == "" {
+		content = fmt.Sprintf("Statutory inquiry: \"%s\"", title)
+	}
+
+	track := strings.TrimSpace(req.StakeholderTrack)
+	if track == "" {
+		track = "investors"
+	}
+
+	authorName := strings.TrimSpace(req.AuthorName)
+	if authorName == "" {
+		authorName = "Practitioner"
+	}
+
+	authorRole := strings.TrimSpace(req.AuthorRole)
+	if authorRole == "" {
+		authorRole = "practitioner"
+	}
+
+	workspace := strings.TrimSpace(req.Workspace)
+	if workspace == "" {
+		workspace = "ibc"
+	}
+
+	ctx, cancel := context.WithTimeout(r.Context(), 90*time.Second)
+	defer cancel()
+
+	ragAnswer, err := s.QueryLightRAGDirect(ctx, title, workspace)
+	if err != nil {
+		log.Printf("[WARN] LightRAG direct query in HandleCreateQuestion failed: %v", err)
+		ragAnswer = "Statutory review pending for: " + title
+	}
+
+	now := time.Now().UTC()
+	slug := fmt.Sprintf("%s-%d", generateSlug(title), now.Unix()%100000)
+
+	tags := req.Tags
+	if len(tags) == 0 {
+		tags = []string{strings.ToUpper(workspace), "statutory"}
+	}
+
+	var qID int64
+	var aID int64
+	if s.db != nil {
+		qInsert := `
+			INSERT INTO forum_questions (
+				author_name, author_role, title, slug, content_markdown, 
+				tags, stakeholder_track, is_statutory_precedent, view_count, created_at, updated_at
+			) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
+			RETURNING id;
+		`
+		err := s.db.QueryRow(
+			qInsert,
+			authorName, authorRole, title, slug, content,
+			pq.Array(tags), track, true, 1, now, now,
+		).Scan(&qID)
+		if err != nil {
+			log.Printf("[WARN] Failed to insert question into PostgreSQL: %v. Using in-memory ID.", err)
+			qID = now.UnixNano() / 1e6
+			aID = qID + 1
+		} else {
+			aInsert := `
+				INSERT INTO forum_answers (
+					question_id, author_name, author_role, content_markdown, 
+					is_verified_statutory, upvotes, created_at, updated_at
+				) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+				RETURNING id;
+			`
+			errA := s.db.QueryRow(
+				aInsert,
+				qID, "LightRAG Sovereign Bot", fmt.Sprintf("Statutory Precedent Responder (%s)", strings.ToUpper(workspace)),
+				ragAnswer, true, 1, now, now,
+			).Scan(&aID)
+			if errA != nil {
+				log.Printf("[WARN] Failed to insert answer into PostgreSQL: %v", errA)
+				aID = qID + 1
+			}
+		}
+	} else {
+		qID = now.UnixNano() / 1e6
+		aID = qID + 1
+	}
+
+	newQ := ForumQuestion{
+		ID:                   qID,
+		AuthorName:           authorName,
+		AuthorRole:           authorRole,
+		Title:                title,
+		Slug:                 slug,
+		ContentMarkdown:      content,
+		ContentHTML:          s.RenderMarkdown(content),
+		Tags:                 tags,
+		StakeholderTrack:     track,
+		IsStatutoryPrecedent: true,
+		ViewCount:            1,
+		AnswerCount:          1,
+		CreatedAt:            now,
+		UpdatedAt:            now,
+	}
+
+	newA := ForumAnswer{
+		ID:                  aID,
+		QuestionID:          qID,
+		AuthorName:          "LightRAG Sovereign Bot",
+		AuthorRole:          fmt.Sprintf("Statutory Precedent Responder (%s)", strings.ToUpper(workspace)),
+		ContentMarkdown:     ragAnswer,
+		ContentHTML:         s.RenderMarkdown(ragAnswer),
+		IsVerifiedStatutory: true,
+		Upvotes:             1,
+		CreatedAt:           now,
+		UpdatedAt:           now,
+	}
+
+	s.mu.Lock()
+	s.fallbackQuestions = append([]ForumQuestion{newQ}, s.fallbackQuestions...)
+	s.fallbackAnswers[newQ.ID] = []ForumAnswer{newA}
+	s.mu.Unlock()
+
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(http.StatusCreated)
+	json.NewEncoder(w).Encode(map[string]any{
+		"success":  true,
+		"question": newQ,
+		"answer":   newA,
+	})
+}
+
+func generateSlug(text string) string {
+	slug := strings.ToLower(text)
+	reg := regexp.MustCompile(`[^a-z0-9]+`)
+	slug = reg.ReplaceAllString(slug, "-")
+	slug = strings.Trim(slug, "-")
+	if len(slug) > 80 {
+		slug = slug[:80]
+	}
+	if slug == "" {
+		slug = fmt.Sprintf("question-%d", time.Now().Unix())
+	}
+	return slug
 }

@@ -4397,77 +4397,83 @@
     const forumAskTriggerBtn = document.getElementById('forum-ask-trigger-btn');
 
     async function executeLightRAGQuery() {
-      if (!answersQueryInput || !answersLiveResult) return;
+      if (!answersQueryInput) return;
       const q = answersQueryInput.value.trim();
       if (!q) {
         answersQueryInput.focus();
         return;
       }
 
-      answersLiveResult.style.display = 'block';
-      answersLiveResult.innerHTML = `
-        <div style="display:flex;align-items:center;gap:10px;padding:12px 14px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;font-size:13px;color:#166534;">
-          <svg style="width:16px;height:16px;animation:spin 1s linear infinite;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
-          <span>Querying Sovereign Knowledge Graph for statutory synthesis...</span>
-        </div>
-      `;
+      // Authentication check: User must be signed in to submit questions
+      const user = window.currentUser || (function() {
+        try {
+          const u = localStorage.getItem('openibc_user') || localStorage.getItem('agentic_portal_user');
+          return u ? JSON.parse(u) : null;
+        } catch (e) { return null; }
+      })();
+
+      if (!user) {
+        if (typeof openAuthModal === 'function') {
+          openAuthModal('signin');
+        } else {
+          const authOverlay = document.getElementById('auth-modal-overlay');
+          if (authOverlay) authOverlay.style.display = 'flex';
+        }
+        alert('Authentication required: Please sign in or register to ask a statutory question.');
+        return;
+      }
+
+      if (answersLiveResult) {
+        answersLiveResult.style.display = 'block';
+        answersLiveResult.innerHTML = `
+          <div style="display:flex;align-items:center;gap:10px;padding:12px 14px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;font-size:13px;color:#166534;">
+            <svg style="width:16px;height:16px;animation:spin 1s linear infinite;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+            <span>Publishing question &amp; synthesizing statutory graph response...</span>
+          </div>
+        `;
+      }
 
       try {
-        const res = await fetch('/api/answers/query', {
+        const res = await fetch('/api/forum/questions', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ query: q, mode: 'mix' })
+          body: JSON.stringify({
+            title: q,
+            content: `Statutory inquiry submitted to sovereign LightRAG graph: "${q}".`,
+            stakeholder_track: currentForumTrack === 'all' ? 'investors' : currentForumTrack,
+            author_name: user.name || user.username || user.e_mail || user.email || 'Practitioner',
+            author_role: user.role || user.custom_role || 'practitioner',
+            workspace: 'ibc'
+          })
         });
         const data = await res.json();
 
-        if (!data.success) {
+        if (!data.success && !data.question) {
           throw new Error(data.error || 'Statutory query failed');
         }
 
-        const refs = data.references || [];
-        answersLiveResult.innerHTML = `
-          <div style="background:#ffffff;border:1px solid #cbd5e1;border-radius:8px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,0.05);">
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #f1f5f9;">
-              <div style="display:flex;align-items:center;gap:6px;">
-                <span class="pulse-dot emerald" style="width:8px;height:8px;background:#10b981;border-radius:50%;display:inline-block;"></span>
-                <span style="font-size:11px;font-weight:700;letter-spacing:0.5px;color:#059669;text-transform:uppercase;">
-                  Sovereign Graph Precedent • ${escapeHTML(data.workspace || 'Statutory')}
-                </span>
-              </div>
-              <button type="button" id="answers-result-close-btn" style="background:none;border:none;color:#94a3b8;font-size:16px;cursor:pointer;">&times;</button>
-            </div>
-            
-            <div style="font-size:14px;color:#1e293b;line-height:1.65;margin-bottom:14px;">
-              ${data.answer_html || escapeHTML(data.answer)}
-            </div>
+        // Clean up input & live box
+        answersQueryInput.value = '';
+        if (answersLiveResult) {
+          answersLiveResult.style.display = 'none';
+        }
 
-            ${refs.length > 0 ? `
-              <div style="padding-top:10px;border-top:1px dashed #e2e8f0;">
-                <div style="font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;margin-bottom:6px;">Verified Citations & Sources</div>
-                <div style="display:flex;flex-wrap:wrap;gap:6px;">
-                  ${refs.map(r => `
-                    <span style="display:inline-flex;align-items:center;gap:4px;background:#f1f5f9;border:1px solid #e2e8f0;padding:3px 8px;border-radius:4px;font-size:11px;color:#475569;">
-                      <svg style="width:10px;height:10px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                      ${escapeHTML(r.file_path || r.reference_id)}
-                    </span>
-                  `).join('')}
-                </div>
-              </div>
-            ` : ''}
-          </div>
-        `;
+        // Refresh forum feed so the new question is permanently listed
+        await loadForumQuestions(currentForumTrack);
 
-        const closeBtn = document.getElementById('answers-result-close-btn');
-        if (closeBtn) {
-          closeBtn.onclick = () => { answersLiveResult.style.display = 'none'; };
+        // Open newly created statutory thread directly
+        if (data.question && data.question.slug) {
+          loadQuestionDetail(data.question.slug);
         }
 
       } catch (err) {
-        answersLiveResult.innerHTML = `
-          <div style="padding:12px 14px;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;font-size:12.5px;color:#991b1b;">
-            <strong>Query Error:</strong> ${escapeHTML(err.message)}
-          </div>
-        `;
+        if (answersLiveResult) {
+          answersLiveResult.innerHTML = `
+            <div style="padding:12px 14px;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;font-size:12.5px;color:#991b1b;">
+              <strong>Query Error:</strong> ${escapeHTML(err.message)}
+            </div>
+          `;
+        }
       }
     }
 
@@ -4490,6 +4496,22 @@
     if (forumAskTriggerBtn) {
       forumAskTriggerBtn.addEventListener('click', (e) => {
         e.preventDefault();
+        const user = window.currentUser || (function() {
+          try {
+            const u = localStorage.getItem('openibc_user') || localStorage.getItem('agentic_portal_user');
+            return u ? JSON.parse(u) : null;
+          } catch (e) { return null; }
+        })();
+        if (!user) {
+          if (typeof openAuthModal === 'function') {
+            openAuthModal('signin');
+          } else {
+            const authOverlay = document.getElementById('auth-modal-overlay');
+            if (authOverlay) authOverlay.style.display = 'flex';
+          }
+          alert('Authentication required: Please sign in or register to ask a statutory question.');
+          return;
+        }
         if (answersQueryInput) {
           answersQueryInput.focus();
           answersQueryInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -5118,7 +5140,7 @@
             dbTelemetry.style.color = data.telemetry.db === 'ok' ? '#059669' : '#b45309';
           }
           if (calnodeTelemetry) {
-            calnodeTelemetry.textContent = 'active (online)';
+            calnodeTelemetry.textContent = 'active (:3000)';
             calnodeTelemetry.style.color = '#059669';
           }
           if (smtpTelemetry) {

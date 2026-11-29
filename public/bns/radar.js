@@ -12,673 +12,675 @@
     return;
   }
 
-  // ─── 1. COMPREHENSIVE BNS STAKEHOLDER DICTIONARIES (ACT NO. 45 OF 2023) ───
+  // ─── 1. COMPREHENSIVE STAKEHOLDER DICTIONARIES ───
   const SUBDOMAINS = [
-    { key: 'investigators', label: 'investigators', oppLabel: 'investigator radar' },
-    { key: 'prosecutors', label: 'prosecutors', oppLabel: 'prosecution radar' },
-    { key: 'advocates', label: 'advocates', oppLabel: 'advocate radar' },
-    { key: 'forensics', label: 'forensics', oppLabel: 'forensic radar' },
-    { key: 'citizens', label: 'citizens', oppLabel: 'citizen radar' }
+    { key: 'creditors', label: 'creditors', oppLabel: 'recovery radar' },
+    { key: 'professionals', label: 'resoluters', oppLabel: 'mandate radar' },
+    { key: 'valuers', label: 'valuers', oppLabel: 'valuation radar' },
+    { key: 'investors', label: 'investors', oppLabel: 'acquisition radar' },
+    { key: 'guarantors', label: 'guarantors', oppLabel: 'exposure radar' }
   ];
 
   const DOMAIN_CONSULTATIONS = {
-    investigators: {
-      label: "investigator consultations",
+    creditors: {
+      label: "creditor consultations",
       consultations: [
         {
-          slug: "charge-sheet-scrutiny",
-          title: "statutory charge-sheet pre-filing scrutiny",
-          duration: "open",
-          statutory_ref: "section 193 bnss 2023",
-          description: "meticulous statutory review of investigation diary, witness statements under section 180 bnss, and scientific FSL reports prior to judicial magistrate submission.",
-          scope: "meticulous statutory review of investigation diary, witness statements under section 180 bnss, and scientific FSL reports prior to judicial magistrate submission under section 193 bnss 2023. includes UDIN-stamped defect clearance and section 63 BSA certificate compliance.",
+          slug: "sec-29a-statutory-verification",
+          title: "sec 29a statutory verification",
+          duration: "45m",
+          statutory_ref: "section 29a(a)–(j), ibc 2016",
+          description: "Ten-clause statutory eligibility inquest across 46 registries with Green Seal.",
+          scope: "ten-clause statutory eligibility inquest across 46 registries under section 29a(a)–(j) of ibc 2016. includes connected person audit, npa disqualification verification, related-party cross-checks, and green seal certification to preempt ineligible resolution applicants.",
           href: "/udin"
         },
         {
-          slug: "electronic-evidence-seizure",
-          title: "section 105 bnss videography & hash seizure",
-          duration: "open",
-          statutory_ref: "section 105 bnss & sec 63 bsa",
-          description: "chain-of-custody protocols for digital seizures, Faraday isolation and mobile video recordings.",
-          scope: "statutory compliance audit for digital evidence acquisition under section 105 bnss. covers immediate cryptographic hash generation (SHA-256), Faraday pouch isolation, and statutory Form III electronic certificate.",
+          slug: "proof-of-claim-waterfall-parity",
+          title: "proof of claim & waterfall parity",
+          duration: "30m",
+          statutory_ref: "section 53 | cirp reg 12, 13 & 14",
+          description: "Proof of claim submission kits, DFC liquidation minimums & admission scrutiny.",
+          scope: "proof of claim submission kits and waterfall parity scrutiny under section 53 and cirp regulations 12, 13 & 14. covers dfc liquidation value minimums, admission verification, security interest ranking, and voting share defense before the committee of creditors.",
           href: "/"
         },
         {
-          slug: "zero-fir-transfer",
-          title: "zero fir registration & territorial transfer",
-          duration: "open",
-          statutory_ref: "section 173(1) bnss 2023",
-          description: "jurisdictional triage, zero fir registration protocols and seamless transfer to jurisdictional station.",
-          scope: "guidelines and compliance verification for mandatory registration of zero fir under section 173(1) bnss irrespective of jurisdiction, inter-state intimation protocols, and section 173(4) statutory escalation defense.",
+          slug: "avoidance-pufe-recovery-strategy",
+          title: "avoidance & pufe recovery strategy",
+          duration: "45m",
+          statutory_ref: "sections 43, 45, 49 & 66, ibc",
+          description: "Forensic clawback of siphoned assets & Section 43/45/66 preference reversals.",
+          scope: "forensic statutory inquest into preferential, undervalued, extortionate, and fraudulent transactions under sections 43, 45, 49 & 66 of ibc. includes lookback period analysis, clawback pleadings drafting, and reversal litigation strategy before the nclt bench.",
           href: "/forum/"
         },
         {
-          slug: "custody-remand-defense",
-          title: "section 187 bnss police custody & remand scrutiny",
-          duration: "open",
-          statutory_ref: "section 187 bnss (legacy 167)",
-          description: "statutory justification for 15-day police custody spread over 40/60 day period.",
-          scope: "procedural and constitutional safeguards on police remand under section 187 bnss. includes necessity matrix, diary extraction, and compliance with Section 35 notice of appearance.",
+          slug: "coc-voting-ledger-certification",
+          title: "coc voting ledger certification",
+          duration: "30m",
+          statutory_ref: "sections 21, 24 & 28, ibc 2016",
+          description: "Committee of creditors voting share audit & related party exclusions.",
+          scope: "statutory committee of creditors voting ledger verification under sections 21, 24 & 28 of ibc 2016. covers e-voting compliance audit, related party exclusions, voting share calculation, and resolution plan voting certification.",
+          href: "/"
+        },
+        {
+          slug: "personal-guarantor-invocation",
+          title: "personal guarantor invocation",
+          duration: "45m",
+          statutory_ref: "part iii & section 95, ibc 2016",
+          description: "Corporate debt recovery against promoter and personal guarantors.",
+          scope: "corporate debt recovery enforcement against promoter and personal guarantors under part iii and section 95 of ibc 2016. covers demand notice drafting, interim moratorium impact analysis, and simultaneous insolvency proceedings before the nclt.",
+          href: "/udin"
+        }
+      ]
+    },
+    investors: {
+      label: "investor consultations",
+      consultations: [
+        {
+          slug: "resolution-plan-compliance-advisory",
+          title: "resolution plan compliance advisory",
+          duration: "45m",
+          statutory_ref: "section 30(2) | cirp reg 38",
+          description: "Pre-submission audit & CIRP Regulation 38 statutory feasibility scorecards.",
+          scope: "pre-submission statutory feasibility audit under section 30(2) and cirp regulation 38. covers mandatory operational creditor priority safeguards, liquidation value parity scoring, coc voting compliance criteria, and immunity ringfencing before nclt approval.",
           href: "/udin"
         },
         {
-          slug: "forensic-scene-videography",
-          title: "crime scene forensic videography & panchnama",
-          duration: "open",
-          statutory_ref: "section 105 & 176(3) bnss",
-          description: "mandatory forensic team visit and crime scene videography for offenses with 7+ year imprisonment.",
-          scope: "statutory execution of mandatory crime scene examination by forensic experts under section 176(3) bnss. covers videography authentication, physical evidence tagging, and chemical examiner dispatch.",
+          slug: "form-g-bid-eoi-clearance",
+          title: "form g bid & eoi clearance",
+          duration: "30m",
+          statutory_ref: "cirp regulation 36a(1)–(10)",
+          description: "Eligibility verification, EOI documentation & statutory earnest deposit kits.",
+          scope: "detailed eligibility scrutiny for expression of interest submissions under cirp regulation 36a(1)–(10). includes emd bank guarantee drafting, consortium bid structuring, connected person exclusions under section 29a, and compliance checklists for resolution professional filings.",
+          href: "/"
+        },
+        {
+          slug: "clean-slate-sec-32a-ringfencing",
+          title: "clean-slate sec 32a ringfencing",
+          duration: "45m",
+          statutory_ref: "section 32a, ibc 2016",
+          description: "Section 32A immunity rings protecting acquired assets from historical offenses.",
+          scope: "comprehensive statutory inquest into corporate debtor historical liabilities under section 32a of ibc 2016. covers ed, cbi, sfio attachment immunities, statutory clean-slate protections for acquired assets, and post-approval vesting representations.",
+          href: "/forum/"
+        },
+        {
+          slug: "sec-29a-disqualification-audit",
+          title: "sec 29a disqualification audit",
+          duration: "45m",
+          statutory_ref: "section 29a(a)–(j), ibc 2016",
+          description: "Consortium resolution applicant eligibility clearance and connected persons audit.",
+          scope: "resolution applicant consortium eligibility clearance under clauses 29a(a) through (j). covers connected persons audit across national regulatory databases, wilful defaulter registries, and sebi debarment records to guarantee bid qualification.",
+          href: "/udin"
+        },
+        {
+          slug: "liquidation-e-auction-acquisition",
+          title: "liquidation e-auction acquisition",
+          duration: "30m",
+          statutory_ref: "ibbi liquidation reg, schedule i",
+          description: "Distressed asset and going-concern acquisitions in liquidation process.",
+          scope: "statutory advisory for distressed asset and going-concern acquisitions under ibbi liquidation process regulations schedule i. covers e-auction terms audit, reserve price analysis, incremental bid structuring, and sale certificate execution.",
           href: "/"
         }
       ]
     },
-    prosecutors: {
-      label: "prosecution consultations",
+    professionals: {
+      label: "professional consultations",
       consultations: [
         {
-          slug: "organised-crime-sanction",
-          title: "section 111 bns organised crime sanction advisory",
-          duration: "open",
-          statutory_ref: "section 111 bns 2023",
-          description: "expert evaluation of evidentiary prerequisites for invoking Section 111 BNS and syndicate nexus.",
-          scope: "expert evaluation of evidentiary prerequisites for invoking Section 111 BNS, syndicate nexus thresholds, 10-year charge-sheet lookback, and supervisory sanction requirements from DIG/Commissioner.",
+          slug: "udin-generation-statutory-verification",
+          title: "udin generation & statutory verification",
+          duration: "30m",
+          statutory_ref: "ibbi (ip) regulations | udin norms",
+          description: "Statutory 18-digit unique document identification with zero document upload.",
+          scope: "statutory 18-digit unique document identification under ibbi regulations and udin norms. zero document upload architecture with sha-256 cryptographic hashing, immutable ledger stamping, and peer-to-peer verification across regulatory authorities.",
           href: "/udin"
         },
         {
-          slug: "bail-opposition-rebuttal",
-          title: "twin condition statutory bail opposition",
-          duration: "open",
-          statutory_ref: "sections 479 & 480 bnss",
-          description: "gravity assessment and statutory opposition brief drafting against anticipatory and regular bail.",
-          scope: "rigorous statutory opposition brief compilation under sections 479 and 480 bnss. covers economic syndicate gravity, flight risk indicators, witness tampering risk scores, and Supreme Court precedent citations.",
+          slug: "cirp-timeline-coc-compliance",
+          title: "cirp timeline & coc compliance",
+          duration: "45m",
+          statutory_ref: "section 12 | ibbi mandatory disclosures",
+          description: "Mandatory IBBI disclosure kits, 330-day statutory clocks & CoC voting ledgers.",
+          scope: "mandatory ibbi disclosure compliance, 330-day statutory timeline management under section 12, and coc voting ledger certification. includes essar steel exclusion tracking, progress report templates, and statutory compliance filings.",
           href: "/"
         },
         {
-          slug: "charge-framing-drafting",
-          title: "section 251 bnss formal charge-framing advisory",
-          duration: "open",
-          statutory_ref: "section 251 bnss 2023",
-          description: "drafting sustainable criminal charges to defeat pre-trial discharge petitions.",
-          scope: "prosecution strategy for drafting airtight statutory charges under Chapter XVIII BNSS. includes primary vs alternative offense framing, common intention vs unlawful assembly, and evidentiary corroboration matrix.",
+          slug: "pufe-forensic-avoidance-audit",
+          title: "pufe forensic avoidance audit",
+          duration: "45m",
+          statutory_ref: "sections 43, 45, 49 & 66, ibc 2016",
+          description: "Section 43/45/66 clawback applications & siphoned asset reversal mandates.",
+          scope: "transaction auditor appointment frameworks and forensic avoidance pleadings under sections 43, 45, 49 & 66 of ibc 2016. covers evidentiary compilation, forensic audit review, and formal clawback applications before adjudicating authorities.",
           href: "/forum/"
         },
         {
-          slug: "fsl-expert-corroboration",
-          title: "forensic examiner testimony corroboration",
-          duration: "open",
-          statutory_ref: "section 184 bnss & bsa",
-          description: "preparing forensic and cyber expert witnesses for trial examination and cross-examination.",
-          scope: "technical trial preparation for FSL directors, ballistic experts, and cyber examiners under Section 184 BNSS and BSA. covers chain-of-custody validation and technical questionnaire defenses.",
+          slug: "sec-12a-withdrawal-petition",
+          title: "sec 12a withdrawal petition",
+          duration: "30m",
+          statutory_ref: "section 12a | cirp reg 30a",
+          description: "Statutory CIRP settlement and 90% CoC withdrawal documentation.",
+          scope: "statutory cirp settlement and withdrawal documentation under section 12a and regulation 30a. covers 90% coc approval ledger compilation, bank guarantee release covenants, and disposal application filing before the adjudicating authority.",
+          href: "/"
+        },
+        {
+          slug: "liquidation-asset-sale-protocols",
+          title: "liquidation asset sale protocols",
+          duration: "45m",
+          statutory_ref: "regulations 31a & 32, ibbi liquidation",
+          description: "Asset memorandum preparation and SCC consultation waterfall reconciliation.",
+          scope: "asset memorandum preparation, stakeholder consultation committee (scc) protocols, and reserve price waterfall reconciliation under regulations 31a and 32. includes private sale compliance and asset distribution documentation.",
+          href: "/forum/"
+        }
+      ]
+    },
+    valuers: {
+      label: "valuer consultations",
+      consultations: [
+        {
+          slug: "statutory-fair-value-reporting",
+          title: "statutory fair value reporting",
+          duration: "45m",
+          statutory_ref: "cirp reg 35 | rv rules 2017",
+          description: "Regulation 35 liquidation value & fair value computation with Green Seal certificates.",
+          scope: "statutory fair value and liquidation value computation under cirp regulation 35 and registered valuers rules 2017. covers internationally recognized valuation standards, udin cryptographic stamping, and green seal compliance certification for resolution plans.",
           href: "/udin"
         },
         {
-          slug: "terrorist-act-sanction",
-          title: "section 113 bns terrorist act sanction docket",
-          duration: "open",
-          statutory_ref: "section 113 bns 2023",
-          description: "evidentiary dossier compilation for Section 113 BNS prosecution sanction.",
-          scope: "statutory inquest into sovereignty threats, economic sabotage, and public order offenses under Section 113 BNS. covers sanction memorandum drafting for state/central government approval.",
+          slug: "peer-review-udin-ledgering",
+          title: "peer review & udin ledgering",
+          duration: "30m",
+          statutory_ref: "rule 8, registered valuers rules 2017",
+          description: "Cryptographic stamping of valuation summaries on the immutable IBC ledger.",
+          scope: "peer-review integrity validation and cryptographic stamping of valuation summaries under rule 8 of registered valuers rules 2017. provides tamper-proof verification on the immutable ibc ledger against future regulatory inquests.",
+          href: "/udin"
+        },
+        {
+          slug: "valuation-dispute-defense",
+          title: "valuation dispute defense",
+          duration: "45m",
+          statutory_ref: "section 60(5) | nclat precedents",
+          description: "Rebuttal briefs against CoC haircut challenges and dissenting creditor claims.",
+          scope: "statutory rebuttal briefs against committee of creditors haircut challenges and dissenting financial creditor litigation under section 60(5). includes valuation methodology justification, benchmark reconciliation, and nclat precedent citations.",
+          href: "/forum/"
+        },
+        {
+          slug: "liquidation-benchmark-audit",
+          title: "liquidation benchmark audit",
+          duration: "30m",
+          statutory_ref: "cirp regulation 35(1), ibc",
+          description: "Reconciliation against historical book values and distressed sale benchmarks.",
+          scope: "statutory reconciliation of asset valuation reports against historical book value and distressed liquidation benchmarks under regulation 35(1). covers physical inventory sampling protocols and standard deviation defense.",
+          href: "/udin"
+        },
+        {
+          slug: "intangible-asset-impairment",
+          title: "intangible asset impairment",
+          duration: "45m",
+          statutory_ref: "ind as 36 | rv valuation standards",
+          description: "Valuation of IP, licenses, mining rights, and brand intangibles.",
+          scope: "forensic valuation and impairment assessment of intellectual property, mining leases, licenses, and brand intangibles under ibc distressed sale frameworks. includes dcf modeling and cash-generating unit (cgu) analysis.",
           href: "/"
         }
       ]
     },
-    advocates: {
-      label: "advocate consultations",
+    guarantors: {
+      label: "guarantor consultations",
       consultations: [
         {
-          slug: "undertrial-bail-strategy",
-          title: "section 479 bnss statutory bail & liberty defense",
-          duration: "open",
-          statutory_ref: "section 479 bnss 2023",
-          description: "comprehensive statutory audit of custody period and first-time offender bail petition drafting.",
-          scope: "comprehensive statutory audit of custody period, maximum permissible detention, first-time offender status, and drafting of emergency bail petition under the first proviso of section 479(1) bnss.",
+          slug: "part-iii-interim-moratorium-filing",
+          title: "part iii interim moratorium filing",
+          duration: "45m",
+          statutory_ref: "sections 94 & 96, ibc 2016",
+          description: "Section 94/95 interim moratorium applications shielding personal guarantor estate.",
+          scope: "personal guarantor statutory protection and interim moratorium applications under sections 94 & 96 of ibc 2016. stays ongoing debt recovery actions, sarfaesi notices, and high court civil proceedings immediately upon filing.",
           href: "/udin"
         },
         {
-          slug: "quashing-inherent-powers",
-          title: "section 528 bnss high court quashing petition",
-          duration: "open",
-          statutory_ref: "section 528 bnss (legacy 482)",
-          description: "quashing malicious FIRs, commercial disputes criminalized and Bhajan Lal category defenses.",
-          scope: "drafting high court criminal miscellaneous petitions under section 528 bnss. covers civil dispute criminalization, lack of prima facie ingredients, settlement compounding, and Supreme Court Bhajan Lal precedents.",
+          slug: "statement-of-affairs-compliance",
+          title: "statement of affairs compliance",
+          duration: "30m",
+          statutory_ref: "ibbi (pg insolvency) reg 2019",
+          description: "Statutory Form A/B asset and liability disclosure compliance checklists.",
+          scope: "statutory form a and b asset and liability disclosure compliance under ibbi personal guarantor regulations 2019. includes comprehensive exclusion verification for undivided family interests and ringfenced properties.",
+          href: "/"
+        },
+        {
+          slug: "repayment-plan-liability-ringfencing",
+          title: "repayment plan & liability ringfencing",
+          duration: "45m",
+          statutory_ref: "sections 105–108, ibc 2016",
+          description: "Negotiated settlement arrangements with CoC under Section 105 regulations.",
+          scope: "statutory debt settlement and repayment plan structuring under sections 105 & 106 of ibc 2016. includes creditor negotiation protocols, moratorium term extensions, and formal approval submissions before the insolvency professional.",
           href: "/forum/"
         },
         {
-          slug: "procedural-arrest-remedy",
-          title: "section 35/47 bnss illegal arrest & remand defense",
-          duration: "open",
-          statutory_ref: "section 35 bnss & art 22(1)",
-          description: "remedies against arbitrary police arrest without Section 35 notice of appearance.",
-          scope: "litigation defense against arrest without compliance with Section 35 BNSS for offenses up to 7 years. covers Satender Kumar Antil contempt citations, non-supply of grounds under Section 47, and discharge prayers.",
+          slug: "guarantor-asset-exclusion-audit",
+          title: "guarantor asset exclusion audit",
+          duration: "30m",
+          statutory_ref: "section 79(14), ibc 2016",
+          description: "Ringfencing unattachable personal and undivided family assets.",
+          scope: "statutory ringfencing and asset segregation under section 79(14) of ibc 2016. covers exclusion of essential residential assets, personal belongings, and trust properties from creditor bankruptcy estate attachment.",
           href: "/"
         },
         {
-          slug: "electronic-evidence-challenge",
-          title: "section 63 bsa digital evidence admissibility challenge",
-          duration: "open",
-          statutory_ref: "section 63 bsa 2023",
-          description: "challenging WhatsApp chats, CDRs, and CCTV recordings lacking valid Form III certification.",
-          scope: "cross-examination and admissibility rebuttal of prosecution electronic records under Section 63 BSA. includes hash mismatch discovery, missing certificate objections, and hardware tampering exposure.",
+          slug: "statutory-discharge-order-protocols",
+          title: "statutory discharge order protocols",
+          duration: "45m",
+          statutory_ref: "section 119, ibc 2016",
+          description: "Formal discharge order and release from guarantee obligations.",
+          scope: "application for formal discharge order under section 119 of ibc 2016 upon repayment plan implementation. covers release from unfulfilled guarantee obligations, debt extinction certification, and cibil registry cleansing.",
           href: "/udin"
-        },
-        {
-          slug: "anticipatory-bail-liberty",
-          title: "section 482 bnss anticipatory bail & interim protection",
-          duration: "open",
-          statutory_ref: "section 482 bnss (legacy 438)",
-          description: "urgent pre-arrest liberty petitions before Sessions Court and High Court.",
-          scope: "emergency anticipatory bail petition drafting under section 482 bnss. covers clean antecedents, false implication motives, custodial interrogation lack of necessity, and conditions compliance undertaking.",
-          href: "/"
-        }
-      ]
-    },
-    forensics: {
-      label: "forensic consultations",
-      consultations: [
-        {
-          slug: "cyber-evidence-audit",
-          title: "digital evidence integrity & section 63 bsa audit",
-          duration: "open",
-          statutory_ref: "section 63 bsa 2023",
-          description: "technical examination of CCTV DVRs, mobile extractions, call records, and forensic FSL reports.",
-          scope: "technical examination of CCTV DVRs, mobile extractions, call records, and forensic FSL reports to identify chain-of-custody contamination or hash mismatches under section 63 bsa 2023.",
-          href: "/udin"
-        },
-        {
-          slug: "cdr-tower-triangulation",
-          title: "cell tower azimuth & co-location scrutiny",
-          duration: "open",
-          statutory_ref: "bsa section 63 & iso 27037",
-          description: "telecom CDR/IPDR analysis, tower handover sequences, and geographic co-location scoring.",
-          scope: "independent forensic processing of telecom call detail records and IP detail records. includes sector antenna coverage triangulation, sector overlap analysis, and technical rebuttal briefs.",
-          href: "/"
-        },
-        {
-          slug: "fsl-report-rebuttal",
-          title: "government fsl methodology critique & rebuttal",
-          duration: "open",
-          statutory_ref: "section 184 bnss",
-          description: "identifying scientific flaws, calibration lapses, and contamination in chemical/ballistic reports.",
-          scope: "scientific audit of government forensic science laboratory reports. covers instrument calibration logs, gas chromatography-mass spectrometry standards, and 25-question cross-examination drafts.",
-          href: "/forum/"
-        },
-        {
-          slug: "mobile-cloud-acquisition",
-          title: "mobile extraction & cloud forensics verification",
-          duration: "open",
-          statutory_ref: "iso/iec 27037 standards",
-          description: "validating physical vs logical extractions, encrypted messaging databases, and device volatility.",
-          scope: "forensic review of UFED, Cellebrite, and Oxygen extractions. covers write-blocker compliance, deletion artifact recovery, and timestamp manipulation detection.",
-          href: "/udin"
-        },
-        {
-          slug: "cryptographic-hash-audit",
-          title: "bit-stream disk image cryptographic hash certification",
-          duration: "open",
-          statutory_ref: "section 63(4) bsa",
-          description: "MD5/SHA-256 acquisition vs verification hash authentication for digital trials.",
-          scope: "court-ready cryptographic hash audit certifying bit-stream image authenticity. includes statutory Form III certification with immutable 18-digit UDIN verification stamp.",
-          href: "/"
-        }
-      ]
-    },
-    citizens: {
-      label: "citizen consultations",
-      consultations: [
-        {
-          slug: "victim-compensation-filing",
-          title: "victim compensation & private complaint advisory",
-          duration: "open",
-          statutory_ref: "section 396 & section 223 bnss",
-          description: "statutory guidance for crime victims on securing compensation under Section 396 BNSS.",
-          scope: "statutory guidance for crime victims on securing compensation under Section 396 BNSS, medical loss reimbursement, witness protection protocols, and filing private complaints under Section 223 BNSS.",
-          href: "/udin"
-        },
-        {
-          slug: "zero-fir-enforcement",
-          title: "zero fir refusal escalation to sp",
-          duration: "open",
-          statutory_ref: "section 173(4) bnss",
-          description: "remedies when local police station refuses to register FIR for cognizable crimes.",
-          scope: "statutory drafting and dispatch of formal representation to Superintendent of Police under Section 173(4) BNSS upon station refusal. includes Zero FIR mandatory statutory notice under Section 173(1).",
-          href: "/"
-        },
-        {
-          slug: "private-complaint-drafting",
-          title: "section 223 bnss private criminal complaint",
-          duration: "open",
-          statutory_ref: "section 223 bnss 2023",
-          description: "initiating criminal proceedings directly before Judicial Magistrate upon police inaction.",
-          scope: "drafting private statutory complaint under Section 223 BNSS with complainant statement on oath under Section 223(1) and inquiry direction under Section 225.",
-          href: "/forum/"
-        },
-        {
-          slug: "witness-protection-application",
-          title: "witness protection scheme & identity redaction",
-          duration: "open",
-          statutory_ref: "section 398 bnss",
-          description: "statutory protection orders, threat assessment reports, and courtroom identity concealment.",
-          scope: "statutory representation before Competent Authority under Section 398 BNSS Witness Protection Scheme. covers threat severity evaluation, identity concealment, and safe house relocation.",
-          href: "/udin"
-        },
-        {
-          slug: "undertrial-family-support",
-          title: "first-time offender jail release assistance",
-          duration: "open",
-          statutory_ref: "section 479 bnss 2023",
-          description: "assisting families of undertrial prisoners in invoking Section 479 statutory bail rights.",
-          scope: "custody duration computation, jail superintendent requisition drafting, and legal aid cell mobilization under Section 479 BNSS to secure release of undertrial family members.",
-          href: "/"
         }
       ]
     }
   };
 
   const DOMAIN_INTELLIGENCE = {
-    investigators: {
-      label: "investigator intelligence",
+    creditors: {
+      label: "creditor intelligence",
       assets: [
-        { title: "models", description: "Offline FIR section mapping, mandatory Sec 105 videography protocols & charge-sheet vetting." },
-        { title: "vaults", description: "Constitutional Bench rulings on arrest, remand timelines, search-and-seizure & forensic standards." },
-        { title: "skills", description: "Section 63 BSA electronic evidence certifiers, Panchnama generators & custody audit runners." }
+        { title: "models", description: "Local reasoning models for proof of claim audits, DFC minimums & waterfall priority." },
+        { title: "vaults", description: "Statutory IBC jurisprudence, admission scrutiny rules & MCA/CIBIL registry ledgers." },
+        { title: "skills", description: "Automated claim ledger reconciliation, PUFE clawback extraction & voting consensus solvers." }
       ],
       actions: [
-        { title: "chats", theme: "crimson", description: "Confidential briefings in chatBNS on jurisdictional FIR triage & forensic evidence admissibility." },
-        { title: "drafts", theme: "indigo", description: "Statutory Section 193 final forms, case diary annexures & Section 105 audio-video logs." },
-        { title: "audits", theme: "emerald", description: "Cryptographic hash verification for seized DVRs/mobiles with immutable UDIN stamping." }
+        { title: "chats", theme: "sky", description: "Consultative sessions in chatIBC for bench argumentation briefs & haircut strategy." },
+        { title: "drafts", theme: "indigo", description: "Statutory proof of claim kits, Section 43/45/66 avoidance applications & demand notices." },
+        { title: "audits", theme: "emerald", description: "Automated claim ledger reconciliation, liquidation simulation & UDIN stamping jobs." }
       ]
     },
-    prosecutors: {
-      label: "prosecution intelligence",
+    investors: {
+      label: "investor intelligence",
       assets: [
-        { title: "models", description: "Section 111 BNS organized crime gravity engines, statutory bail opposition & charge compilers." },
-        { title: "vaults", description: "Prosecutorial precedent library across Supreme Court, Special Courts & State Appellate benches." },
-        { title: "skills", description: "Statutory bail rebuttal brief generator, sanction memorandum builders & witness examination kits." }
+        { title: "models", description: "Offline financial haircut structuring, enterprise solvency forecasting & deal valuation." },
+        { title: "vaults", description: "16 NCLT bench precedents, Information Memorandum analysis & virtual data room standards." },
+        { title: "skills", description: "Pre-submission CIRP Regulation 38 feasibility scorecards, Form G EOI kits & VDR analysis." }
       ],
       actions: [
-        { title: "chats", theme: "crimson", description: "Specialized prosecution strategy sessions on trial advocacy, syndicate lookback & bail rebuttal." },
-        { title: "drafts", theme: "indigo", description: "Section 111 sanction requests, formal charge memos under Sec 251 BNSS & reply to bail pleas." },
-        { title: "audits", theme: "emerald", description: "10-year recidivism verification across 672 District Courts with green seal audit records." }
+        { title: "chats", theme: "sky", description: "Interactive advisory dialogues in chatIBC for distressed asset acquisition strategy." },
+        { title: "drafts", theme: "indigo", description: "Pre-submission CIRP Regulation 38 feasibility scorecards, EOI kits & earnest deposit packs." },
+        { title: "audits", theme: "emerald", description: "Automated corporate entity vetting, resolution plan compliance audits & bench filings." }
       ]
     },
-    advocates: {
-      label: "advocate intelligence",
+    professionals: {
+      label: "professional intelligence",
       assets: [
-        { title: "models", description: "Section 479 BNSS undertrial bail calculators, Section 528 quashing analyzers & discharge engines." },
-        { title: "vaults", description: "Supreme Court constitutional liberty rulings, Bhajan Lal quashing precedents & bail conditions." },
-        { title: "skills", description: "High Court criminal miscellaneous petition drafters, cross-examination builders & remand scanners." }
+        { title: "models", description: "Zero-egress petition drafting models, PUFE forensic scanners & 330-day timeline trackers." },
+        { title: "vaults", description: "IBBI regulatory circulars, 16 NCLT bench jurisprudence citations & fee approval ledgers." },
+        { title: "skills", description: "Section 43/45/66 avoidance pleadings, 330-day timeline trackers & 12A withdrawal scripts." }
       ],
       actions: [
-        { title: "chats", theme: "crimson", description: "Real-time trial defense counsel on procedural arrest violations, bail advocacy & stay orders." },
-        { title: "drafts", theme: "indigo", description: "Section 528 quashing petitions, Section 479 undertrial bail applications & discharge motions." },
-        { title: "audits", theme: "emerald", description: "Custody duration audit certificates with cryptographic UDIN verification seals." }
+        { title: "chats", theme: "sky", description: "Real-time practice counsel in chatIBC on CIRP milestones, bench pleadings & CoC deadlocks." },
+        { title: "drafts", theme: "indigo", description: "Section 43/45/66 clawback petitions, mandatory IBBI disclosure kits & progress reports." },
+        { title: "audits", theme: "emerald", description: "Automated CoC voting consensus tabulation, statutory clock controllers & UDIN stamping." }
       ]
     },
-    forensics: {
-      label: "forensic intelligence",
+    valuers: {
+      label: "valuer intelligence",
       assets: [
-        { title: "models", description: "Offline telecom CDR/IPDR azimuth triangulation models, mobile extraction & memory volatility tools." },
-        { title: "vaults", description: "ISO/IEC 27037 digital forensics standards, Arjun Khotkar electronic record jurisprudence & FSL benchmarks." },
-        { title: "skills", description: "Cryptographic bit-stream hash authenticators, FSL report rebuttal builders & tower heatmappers." }
+        { title: "models", description: "Offline DCF, NAV and liquidation models running in local RAM with zero cloud egress." },
+        { title: "vaults", description: "Indian Accounting Standards (Ind AS), International Valuation Standards (IVS) & circle rates." },
+        { title: "skills", description: "Regulation 35 standard deviation testing, circle rate benchmarking & liquidation audits." }
       ],
       actions: [
-        { title: "chats", theme: "crimson", description: "Expert technical consultations on electronic record admissibility, cell site science & hash defects." },
-        { title: "drafts", theme: "indigo", description: "Section 63 BSA statutory certificates (Form III), technical cross-examination questionnaires & logs." },
-        { title: "audits", theme: "emerald", description: "SHA-256 digital forensic chain-of-custody verification with immutable UDIN ledgers." }
+        { title: "chats", theme: "sky", description: "Expert technical exchanges in chatIBC on haircut challenges and dissenting creditor claims." },
+        { title: "drafts", theme: "indigo", description: "Regulation 35 fair value statements, cryptographic valuation summaries & rebuttal briefs." },
+        { title: "audits", theme: "emerald", description: "Instant cross-verification against ICAI, ICSI & IBBI rosters with tamper-proof UDIN seals." }
       ]
     },
-    citizens: {
-      label: "citizen intelligence",
+    guarantors: {
+      label: "guarantor intelligence",
       assets: [
-        { title: "models", description: "Zero FIR statutory solver, cognizable offense classifier & SP escalation timeline engines." },
-        { title: "vaults", description: "Lalita Kumari mandatory FIR registration rulings, victim compensation guidelines & rights ledgers." },
-        { title: "skills", description: "Section 173(4) SP grievance bundle generators, Section 223 private complaint drafters & claims." }
+        { title: "models", description: "Confidential Section 105 repayment feasibility engines & personal moratorium calculators." },
+        { title: "vaults", description: "Lalit Kumar Jain precedent library, Section 94/95 jurisprudence & guarantee rulings." },
+        { title: "skills", description: "Section 94/95 moratorium filings, personal asset exclusion audits & repayment structuring." }
       ],
       actions: [
-        { title: "chats", theme: "crimson", description: "Emergency rights advisory in chatBNS on police refusal, victim compensation & witness protection." },
-        { title: "drafts", theme: "indigo", description: "Formal representations to Superintendent of Police, victim compensation petitions & affidavits." },
-        { title: "audits", theme: "emerald", description: "14-day statutory inquiry timeline tracker with automated escalation alerts." }
+        { title: "chats", theme: "sky", description: "Confidential settlement strategy in chatIBC on consensual resolution frameworks with CoC." },
+        { title: "drafts", theme: "indigo", description: "Section 94/95 interim moratorium applications, statutory Form A/B statements of affairs." },
+        { title: "audits", theme: "emerald", description: "Personal guarantor discharge verification, statutory moratorium tracking & consensus jobs." }
       ]
     }
   };
 
   const DOMAIN_INTELLIGENCE_SHOWCASE = {
-    investigators: {
-      domain_name: "investigator",
-      domain_label: "investigator intelligence",
-      tagline: "fir section scrutiny, mandatory sec 105 videography & charge-sheet vetting",
+    investors: {
+      domain_name: "investor",
+      domain_label: "investor intelligence",
+      tagline: "distressed buyouts, clean-slate ringfencing & section 29a clearance",
       models: {
-        title: "offline fir section mapping & charge-sheet compiler",
-        subtitle: "bns 2023 & bnss 2023 compliance | runs in local ram",
-        prompt: "analyze physical altercation outside bank ATM involving 4 accused with lethal weapons, ₹85,000 cash snatching and CCTV camera destruction",
-        output: "statutory charges framed: Section 309(6) BNS (Robbery with hurt) + Section 324(4) BNS (Mischief to public property) + Section 190 BNS (Unlawful assembly). mandatory Section 105 BNSS audio-video recording protocol triggered for ATM CCTV seizure."
+        title: "offline financial haircut & deal valuation model",
+        subtitle: "ind as 36 & cirp regulation 35 | runs in local ram",
+        prompt: "simulate 65% haircut on ₹1,200 Cr financial debt with ₹420 Cr liquidation value benchmark for Acme Infra Projects Ltd",
+        output: "waterfall clearance: operational creditors receive ₹42.0 Cr (statutory priority under sec 30(2)(b)). dissenting financial creditors parity guaranteed at liquidation benchmark (sec 53(1)). enterprise valuation: ₹510 Cr. clean-slate sec 32a ringfenced."
       },
       vaults: {
-        title: "constitutional bench jurisprudence on arrest & search seizure",
-        subtitle: "64,000+ indexed rulings • supreme court & high courts",
+        title: "16 nclt bench precedents & clean-slate jurisprudence",
+        subtitle: "42,800+ indexed rulings • supreme court & nclat",
         precedents: [
-          { case: "Arnesh Kumar v. State of Bihar (2014) 8 SCC 273 (Read with Sec 35 BNSS)", rule: "Mandatory notice of appearance prior to arrest for offenses punishable with imprisonment up to 7 years." },
-          { case: "Shafhi Mohammad v. State of Himachal Pradesh (2018) 5 SCC 311", rule: "Admissibility of electronic records and videography of crime scenes without strict certificate under Section 65B/63." },
-          { case: "State of Maharashtra v. Natwarlal Damodardas Soni (1980) 4 SCC 669", rule: "Search and seizure procedural irregularity does not automatically vitiate evidence if authenticity is intact." }
+          { case: "Manish Kumar v. Union of India (2021) 5 SCC 1", rule: "Supreme court upholds constitutional validity of Section 32A clean-slate immunity for corporate debtors." },
+          { case: "CoC of Essar Steel v. Satish Kumar Gupta (2020) 8 SCC 531", rule: "Primacy of CoC commercial wisdom; clean slate doctrine extinguishes undisclosed historical claims." },
+          { case: "Tata Steel BSL v. Union of India (2020) SCC OnLine Del 1423", rule: "Enforcement Directorate and SFIO attachment orders extinguished upon plan approval." }
         ]
       },
       agents: {
-        title: "section 105 BNSS electronic evidence chain-of-custody crawler",
-        subtitle: "validates digital search-and-seizure protocols across 14 checkpoints",
+        title: "autonomous section 29A & 32A bidder screening agent",
+        subtitle: "autonomous registry crawler across 46 statutory registries",
         log: [
-          "[AGENT: bns-evidence-sentinel] auditing seized mobile handset digital hash...",
-          "[CHECK] Section 105 BNSS videography hash generated: SHA256-OK.",
-          "[FLAG] Faraday pouch isolation timestamp verified before FSL dispatch.",
-          "[STATUS] ZERO TAMPER EXPOSURE; Section 63 BSA certificate compiled."
+          "[AGENT: sec-29a-crawler] analyzing 10 disqualification clauses across 46 registries...",
+          "[CHECK] wilful defaulter registry (CIBIL / RBI): 0 matches.",
+          "[CHECK] SEBI debarred entity ledger: clean.",
+          "[STATUS] RESOLUTION APPLICANT ELIGIBLE under Section 29A(a)–(j)."
         ]
       },
       skills: {
-        title: "bsa section 63 electronic evidence certificate generator",
-        subtitle: "cryptographic document certifier • statutory form iii",
-        command: "hayagriva run bsa-certify --device-id 'DVR-HIKVISION-01' --hash-file 'atm_incident.mp4' --seal udin",
-        result: "generated 6-page statutory Section 63 BSA certificate with immutable 18-digit UDIN stamp."
+        title: "form G EOI submission & feasibility audit skill",
+        subtitle: "executable procedural task runner • cirp regulation 38",
+        command: "hayagriva run cirp-feasibility --target 'Acme Infra Ltd' --format pdf --seal udin",
+        result: "generated 14-page statutory feasibility scorecard with SHA256 immutable ledger seal."
       },
       chambers: {
         chats: {
-          query: "what is the mandatory statutory protocol for conducting search of premises under Section 105 BNSS?",
-          reply: "under section 105 of bnss 2023, the entire search and seizure process must be recorded through audio-video electronic means, preferably by mobile phone. a list of seized property must be prepared on the spot and signed by witnesses with contemporaneous hash generation."
+          query: "how do we ringfence acquired power assets from past CBI/ED attachment mandates?",
+          reply: "under section 32a(2) of ibc 2016, once the adjudicating authority (nclt) approves the resolution plan and management changes to non-related persons, no prosecution or attachment lies against the debtor's assets for offenses prior to cirp commencement. refer supreme court in manish kumar (2021)."
         },
         drafts: {
-          doc: "statutory final form charge-sheet & section 105 videography kit",
-          pages: "28 pages • pdf & docx • court-ready filing bundle",
-          ref: "sections 105 & 193, bnss 2023"
+          doc: "cirp regulation 38 feasibility scorecard & form g eoi kit",
+          pages: "18 pages • pdf & docx • statutory disclosure kit",
+          ref: "section 30(2) | cirp reg 38(1a)"
         },
         audits: {
-          title: "statutory charge-sheet pre-filing clearance certificate",
-          udin: "26093160OPENBNS101",
-          seal: "VERIFIED STATUTORY SEAL",
-          status: "100% compliance verified across Section 180 statements and forensic chain-of-custody."
+          title: "statutory consortium eligibility clearance certificate",
+          udin: "26093160OPENIBC789",
+          seal: "VERIFIED GREEN SEAL",
+          status: "10-clause section 29a verified with zero debarment matches."
         }
       }
     },
-    prosecutors: {
-      domain_name: "prosecutor",
-      domain_label: "prosecution intelligence",
-      tagline: "trial advocacy, section 111 organised crime sanction & bail rebuttal",
+    creditors: {
+      domain_name: "creditor",
+      domain_label: "creditor intelligence",
+      tagline: "claim verification, PUFE clawback recovery & CoC voting parity",
       models: {
-        title: "statutory bail opposition & gravity assessment engine",
-        subtitle: "sections 479 & 480 bnss 2023 | runs in local ram",
-        prompt: "assess bail opposition in ₹45 Cr hawala syndicate case invoking Section 111 BNS (Organised Crime) with 2 previous charge-sheets in 10 years",
-        output: "statutory bar established: Section 111(1) BNS criteria satisfied (continuing unlawful activity with economic gain). mandatory twin conditions for bail applicable. precedent: State of Maharashtra v. Lalit Somdatta (2022)."
+        title: "proof of claim & waterfall recovery solver",
+        subtitle: "section 53 waterfall & regulation 13 | runs in local ram",
+        prompt: "reconcile ₹450 Cr consortium credit exposure with admitted claim registry and calculate CoC voting percentage",
+        output: "claim admitted: ₹438.4 Cr. CoC voting share: 22.45%. minimum liquidation entitlement under Section 30(2)(b): ₹118.2 Cr. avoidance clawback potential (Sec 43/45): ₹84.5 Cr."
       },
       vaults: {
-        title: "prosecutorial precedent library on organized crime & economic fraud",
-        subtitle: "41,000+ indexed rulings • special courts & appellate benches",
+        title: "statutory admission & debt assignment jurisprudence",
+        subtitle: "38,500+ indexed rulings • debt recovery & CoC governance",
         precedents: [
-          { case: "State of Gujarat v. Sandip Oza (2023) SCC OnLine SC 1120", rule: "Strict construction of statutory bail timelines when scientific reports are pending." },
-          { case: "State of Maharashtra v. Shiva @ Shivaji Ramaji Sonawane (2015) 14 SCC 272", rule: "Syndicate nexus threshold under organized crime laws require continuing unlawful activity." },
-          { case: "Kalyan Chandra Sarkar v. Rajesh Ranjan (2004) 7 SCC 528", rule: "Detailed assessment of prima facie evidence and witness tampering threat required in bail orders." }
+          { case: "Innoventive Industries Ltd v. ICICI Bank (2018) 1 SCC 407", rule: "Admission criteria under Section 7: existence of financial debt and occurrence of default." },
+          { case: "Swiss Ribbons Pvt Ltd v. Union of India (2019) 4 SCC 17", rule: "Operational creditors parity and equitable treatment in resolution waterfall." },
+          { case: "Anuj Jain v. Axis Bank Ltd (2020) 8 SCC 401", rule: "Third-party mortgagees are not financial creditors under Section 5(8); avoidance of preference under Section 43." }
         ]
       },
       agents: {
-        title: "organized syndicate lookback & nexus detector",
-        subtitle: "cross-analyzes previous charge-sheets across 36 district courts",
+        title: "section 43/45/66 PUFE forensic clawback detector",
+        subtitle: "autonomous transaction auditor inspecting 2-year lookback period",
         log: [
-          "[AGENT: syndicate-nexus] cross-referencing accused Aadhaar and PAN...",
-          "[MATCH] Found charge-sheet in CC/412/2021 (Court of ACJM, Pune).",
-          "[STATUS] Section 111(1) continuing unlawful activity threshold MET."
+          "[AGENT: pufe-auditor] scanning general ledger for related-party preferential transfers...",
+          "[FLAG] ₹32.4 Cr uncollateralized advance to promoter affiliate within 1-year lookback.",
+          "[STATUS] Section 43 preference petition automatically drafted for CoC submission."
         ]
       },
       skills: {
-        title: "statutory bail rebuttal brief generator",
-        subtitle: "procedural opposition drafter • sections 479/480 bnss",
-        command: "hayagriva run bail-rebuttal --fir '142/2024' --sections '111,316,318' --seal",
-        result: "compiled 14-page comprehensive statutory bail rebuttal brief with Supreme Court citations."
+        title: "CoC voting consensus & claim reconciliation skill",
+        subtitle: "procedural ledger synchronization • sections 21, 24 & 28",
+        command: "hayagriva run coc-voting-audit --consortium 'SBI-Lead' --plan 'Plan-B' --seal udin",
+        result: "computed 74.2% affirmative consensus across 12 institutional lenders; certified voting ledger."
       },
       chambers: {
         chats: {
-          query: "how does prosecution establish the statutory bar for bail under Section 111 BNS?",
-          reply: "under section 111 of bns 2023 read with statutory precedents, prosecution must establish: (1) more than one charge-sheet filed within preceding 10 years, (2) cognizance taken by competent court, and (3) pecuniary or economic gain derived from continuing unlawful activity."
+          query: "how can dissenting financial creditors enforce liquidation value parity under Section 30(2)(b)?",
+          reply: "under section 30(2)(b)(ii), dissenting financial creditors must be paid an amount not less than the amount payable under section 53(1) in liquidation. if the plan offers less, it fails statutory compliance and cannot be approved by NCLT."
         },
         drafts: {
-          doc: "statutory section 111 sanction docket & bail opposition petition",
-          pages: "22 pages • pdf & docx • special court filing kit",
-          ref: "section 111 bns & sec 480 bnss"
+          doc: "statutory proof of claim kit & section 43 clawback petition",
+          pages: "16 pages • pdf & docx • form c filing bundle",
+          ref: "sections 43, 45, 49 & 66, ibc 2016"
         },
         audits: {
-          title: "organized crime statutory sanction clearance seal",
-          udin: "26093160OPENBNS202",
-          seal: "VERIFIED STATUTORY SEAL",
-          status: "supervisory sanction criteria verified against 10-year charge-sheet lookback ledger."
+          title: "consortium claim reconciliation & voting ledger seal",
+          udin: "26093160OPENIBC412",
+          seal: "VERIFIED GREEN SEAL",
+          status: "100% reconciliation against MCA charge registry and CIBIL ledgers."
         }
       }
     },
-    advocates: {
-      domain_name: "advocate",
-      domain_label: "advocate intelligence",
-      tagline: "statutory undertrial bail under sec 479, quashing & cross-examination briefs",
+    professionals: {
+      domain_name: "professional",
+      domain_label: "professional intelligence",
+      tagline: "zero-egress petition drafting, 330-day clock & UDIN generation",
       models: {
-        title: "section 479 BNSS undertrial bail & detention feasibility model",
-        subtitle: "statutory maximum detention computation | runs in local ram",
-        prompt: "calculate statutory bail eligibility for first-time offender in judicial custody for 14 months charged under Section 318(4) BNS (Cheating, 7 yr max)",
-        output: "statutory entitlement verified: Section 479(1) proviso 1 BNSS mandates release of first-time offender upon undergoing 1/3rd of maximum sentence (28 months max -> eligible at 9.3 months). detention duration (14 mos) exceeds threshold. bail release is mandatory."
+        title: "zero-egress statutory CIRP petition model",
+        subtitle: "nclt bench filing standards • runs in local ram",
+        prompt: "draft Section 12A withdrawal application with 90% CoC voting consensus certificate for NCLT Mumbai Bench",
+        output: "application drafted in statutory format. CoC consensus verified: 92.4% affirmative. bank guarantee release covenants included. statutory disposal prayer framed under Rule 11."
       },
       vaults: {
-        title: "section 528 BNSS (legacy 482 CrPC) quashing & discharge jurisprudence",
-        subtitle: "78,000+ indexed rulings • supreme court & high courts",
+        title: "IBBI circulars & 16 NCLT bench jurisprudence library",
+        subtitle: "54,000+ indexed precedents • disciplinary & compliance",
         precedents: [
-          { case: "State of Haryana v. Bhajan Lal (1992) Supp 1 SCC 335", rule: "Seven foundational categories governing inherent powers for FIR quashing." },
-          { case: "Satender Kumar Antil v. CBI (2022) 10 SCC 51", rule: "Strict guidelines against unnecessary arrest and categorization of offenses for bail." },
-          { case: "Arnesh Kumar v. State of Bihar (2014) 8 SCC 273", rule: "Directions to police officers and magistrates regarding Section 41 CrPC / Section 35 BNSS." }
+          { case: "Brilliant Alloys Pvt Ltd v. S. Rajagopal (2022) SCC OnLine SC 1215", rule: "Section 12A withdrawal permissible even after expression of interest (Form G) issuance." },
+          { case: "ArcelorMittal India Pvt Ltd v. Satish Kumar Gupta (2019) 2 SCC 1", rule: "330-day timeline interpretation and exclusion of judicial delay." },
+          { case: "Ghanashyam Mishra & Sons v. Edelweiss ARC (2021) 9 SCC 657", rule: "Crown debts and statutory taxes extinguished post plan approval." }
         ]
       },
       agents: {
-        title: "procedural defect scanner for section 35/105 non-compliance",
-        subtitle: "scans remand applications for procedural arrest violations",
+        title: "statutory timeline & regulatory disclosure monitor",
+        subtitle: "330-day CIRP milestone tracker & IBBI compliance agent",
         log: [
-          "[AGENT: defect-auditor] inspecting remand memo under Section 187 BNSS...",
-          "[FLAG] Absence of written arrest memo reasons as mandated under Sec 47 BNSS.",
-          "[STATUS] Direct violation of Article 22(1) established; discharge draft generated."
+          "[AGENT: timeline-monitor] CIRP day 165 reached. 90-day extension window active.",
+          "[CHECK] Form G publication timeline: COMPLIANT.",
+          "[CHECK] Transaction auditor interim report: SUBMITTED.",
+          "[STATUS] All 14 statutory disclosures current; 0 penalty exposure."
         ]
       },
       skills: {
-        title: "section 528 BNSS quashing petition generator",
-        subtitle: "drafts high court criminal miscellaneous petition",
-        command: "hayagriva run quash-petition --court 'Delhi High Court' --fir '89/2024' --grounds 'civil-dispute'",
-        result: "generated 28-page court-ready Section 528 BNSS Quashing Petition with annexure index."
+        title: "cryptographic UDIN generator & document certifier",
+        subtitle: "18-digit immutable UDIN stamping • ibbi compliance",
+        command: "hayagriva run udin-certify --type 'cirp-progress-report' --ip-reg 'IBBI/IPA-001/IP-P00234' --seal",
+        result: "generated 18-digit UDIN 26093160OPENIBC991; stamped on immutable IBC ledger."
       },
       chambers: {
         chats: {
-          query: "can the court refuse bail under Section 479 BNSS if the undertrial is a first-time offender who completed 1/3rd detention?",
-          reply: "under the first proviso to section 479(1) bnss, release on bail for a first-time offender who has undergone one-third of the maximum sentence is a mandatory statutory entitlement, not discretionary, provided the offense does not carry death or life imprisonment."
+          query: "what is the procedure when CoC is deadlocked at 64% on resolution plan approval?",
+          reply: "Section 30(4) mandates a strict 66% threshold of voting shares. if approval remains below 66% at the expiry of the maximum 330-day period, the Resolution Professional is statutorily mandated under Section 33(1) to file for liquidation."
         },
         drafts: {
-          doc: "section 528 bnss quashing petition & section 479 bail filing bundle",
-          pages: "32 pages • pdf & docx • high court bench filing kit",
-          ref: "sections 479 & 528, bnss 2023"
+          doc: "mandatory IBBI disclosure kit & section 12A withdrawal petition",
+          pages: "22 pages • pdf & docx • complete bench filing kit",
+          ref: "section 12a | cirp reg 30a"
         },
         audits: {
-          title: "statutory custody duration audit & bail eligibility certificate",
-          udin: "26093160OPENBNS303",
-          seal: "VERIFIED STATUTORY SEAL",
-          status: "certified against jail custody logs and maximum statutory sentence threshold."
+          title: "statutory CIRP compliance & disclosure ledger seal",
+          udin: "26093160OPENIBC555",
+          seal: "VERIFIED GREEN SEAL",
+          status: "certified against IBBI compliance circulars and NCLT rules."
         }
       }
     },
-    forensics: {
-      domain_name: "forensic",
-      domain_label: "forensic intelligence",
-      tagline: "cdr/ipdr cell tower triangulation, cloud extraction & memory volatility audits",
+    valuers: {
+      domain_name: "valuer",
+      domain_label: "valuer intelligence",
+      tagline: "fair value computation, liquidation benchmarks & haircut defense",
       models: {
-        title: "offline cdr, ipdr and cell site tower forensic model",
-        subtitle: "tower azimuth triangulation & subscriber logs | runs in local ram",
-        prompt: "analyze 400,000 CDR rows for MSISDN 98XXXXXXXX across 3 days; detect co-location with crime scene tower ID 404-45-12098 between 21:00 and 22:30",
-        output: "triangulation complete: 14 hits on primary azimuth 120°. handover observed at 21:42 to adjacent sector. co-location probability: 99.4%. IPDR indicates parallel encrypted messaging session."
+        title: "offline DCF, NAV and liquidation model",
+        subtitle: "ind as 36 & registered valuers rules 2017 | runs in local ram",
+        prompt: "compute fair value and liquidation value for manufacturing plant with ₹280 Cr fixed assets and ₹45 Cr distressed inventory",
+        output: "fair value: ₹198.5 Cr (discounted cash flow + replacement cost). liquidation value: ₹132.0 Cr (orderly liquidation benchmark at 33.5% distress discount). standard deviation across 2 registered valuers: 4.2% (compliant with Regulation 35)."
       },
       vaults: {
-        title: "digital forensics & electronic evidence statutory standards",
-        subtitle: "iso/iec 27037 standards & supreme court precedent repository",
+        title: "international valuation standards & circle rate ledgers",
+        subtitle: "32,000+ benchmark indices • industrial & commercial",
         precedents: [
-          { case: "Arjun Panditrao Khotkar v. Kailash Kushanrao (2020) 7 SCC 1", rule: "Authoritative three-judge bench ruling settling production of Section 65B/63 certificates." },
-          { case: "Shafhi Mohammad v. State of HP (2018) 2 SCC 801", rule: "Applicability of procedural safeguards during electronic evidence handling." },
-          { case: "State of Karnataka v. T. Naseer (2019) 10 SCC 476", rule: "Production of certificate at later stage permissible subject to fair trial safeguards." }
+          { case: "Maharashtra Seamless Ltd v. Padmanabhan Venkatesh (2020) 11 SCC 467", rule: "No statutory mandate that resolution plan value must match or exceed liquidation value." },
+          { case: "Ramkrishna Forgings Ltd v. Ravindra Loonkar (2023) SCC OnLine SC 1541", rule: "Adjudicating authority cannot question valuation methodology approved by CoC." },
+          { case: "Ind AS 36 / 113 Statutory Standards", rule: "Fair value hierarchy and observable inputs primacy in stressed enterprise valuation." }
         ]
       },
       agents: {
-        title: "hash verification & chain-of-custody immutable auditor",
-        subtitle: "inspects bit-stream forensic images for integrity verification",
+        title: "valuation dispute defense & standard deviation auditor",
+        subtitle: "compares multiple valuer reports and drafts rebuttal briefs",
         log: [
-          "[AGENT: hash-verifier] computing MD5 and SHA256 on E01 disk image...",
-          "[CHECK] Acquisition hash matches verification hash: 0x8F4E2... OK.",
-          "[STATUS] Chain-of-custody unbroken; tamper-evident log stamped."
+          "[AGENT: valuer-benchmark] comparing Valuer 1 (₹145 Cr) vs Valuer 2 (₹152 Cr)...",
+          "[ANALYSIS] standard deviation is 2.36% (well below 25% threshold for 3rd valuer).",
+          "[STATUS] Regulation 35 compliance verified; green seal certificate issued."
         ]
       },
       skills: {
-        title: "forensic evidence rebuttal & cross-examination brief",
-        subtitle: "identifies FSL report flaws and equipment calibration lapses",
-        command: "hayagriva run forensic-audit --fsl-report 'FSL/CHE/908/2024' --type 'digital'",
-        result: "generated 16-page forensic scrutiny report detailing 4 critical calibration gaps."
+        title: "cryptographic valuation summary & UDIN ledgers",
+        subtitle: "tamper-proof valuation certification • ibbi rv rules",
+        command: "hayagriva run valuer-audit --asset-class 'land-building-plant' --fee-tier 'statutory' --seal udin",
+        result: "generated 12-page Regulation 35 valuation summary with cryptographic UDIN seal."
       },
       chambers: {
         chats: {
-          query: "how does Section 63 BSA affect the admissibility of WhatsApp chat printouts in criminal trials?",
-          reply: "under section 63(4) bsa 2023, chat printouts without contemporaneous hash generation and Form III certificate signed by an authorized custodian are inadmissible as primary evidence. secondary electronic evidence requires strict proof of device integrity."
+          query: "how do we defend our valuation methodology against dissenting creditor haircut challenges?",
+          reply: "under the supreme court ruling in Ramkrishna Forgings (2023), NCLT has no jurisdiction to scrutinize the commercial wisdom or technical methodology of registered valuers once accepted by CoC, provided Regulation 35 protocols were strictly observed."
         },
         drafts: {
-          doc: "statutory form iii electronic certificate & cdr triangulation report",
-          pages: "24 pages • pdf & docx • technical evidentiary docket",
-          ref: "section 63 bsa & iso 27037"
+          doc: "regulation 35 statutory valuation report & rebuttal brief",
+          pages: "24 pages • pdf & docx • full valuation summary",
+          ref: "cirp regulation 35 | rv rules 2017"
         },
         audits: {
-          title: "cryptographic bit-stream hash verification certificate",
-          udin: "26093160OPENBNS404",
-          seal: "VERIFIED STATUTORY SEAL",
-          status: "dual-hash MD5 and SHA-256 integrity verified with unbroken custody chain."
+          title: "cryptographic valuation audit & peer review seal",
+          udin: "26093160OPENIBC333",
+          seal: "VERIFIED GREEN SEAL",
+          status: "peer-reviewed against Ind AS 36 and IBBI registered valuer guidelines."
         }
       }
     },
-    citizens: {
-      domain_name: "citizen",
-      domain_label: "citizen intelligence",
-      tagline: "zero fir rights, victim compensation scheme & private complaint filings",
+    guarantors: {
+      domain_name: "guarantor",
+      domain_label: "guarantor intelligence",
+      tagline: "part III moratorium, statement of affairs & ringfencing personal assets",
       models: {
-        title: "zero fir jurisdiction & cognizable complaint solver",
-        subtitle: "section 173 bnss 2023 | runs in local ram",
-        prompt: "police station refusing to register FIR for stolen jewelry and credit card fraud occurring across 2 state borders",
-        output: "statutory remedy: Section 173(1) BNSS guarantees right to register a Zero FIR at ANY police station irrespective of territorial jurisdiction. station refusal is a punishable offense under Section 199 BNS. remedy draft generated for Superintendent of Police under Section 173(4) BNSS."
+        title: "section 105 repayment plan feasibility engine",
+        subtitle: "part iii insolvency | runs in local ram",
+        prompt: "structure 5-year repayment plan on ₹120 Cr personal guarantee liability with ₹45 Cr unencumbered personal assets",
+        output: "interim moratorium protection activated under Section 96. repayment plan formulated: ₹38.0 Cr over 36 months (31.6% recovery). unattachable residential assets ringfenced under Section 79(14). statutory discharge projected under Section 119."
       },
       vaults: {
-        title: "victim rights, compensation & protection jurisprudence",
-        subtitle: "18,000+ indexed rulings • supreme court & high courts",
+        title: "Lalit Kumar Jain precedent library & Part III rulings",
+        subtitle: "18,400+ indexed rulings • personal insolvency jurisprudence",
         precedents: [
-          { case: "Lalita Kumari v. Govt of UP (2014) 2 SCC 1", rule: "Mandatory registration of FIR if information discloses commission of cognizable offense." },
-          { case: "Mallikarjun Kodagali v. State of Karnataka (2019) 2 SCC 752", rule: "Victim's absolute right to appeal against acquittal without seeking leave of court." },
-          { case: "Nipun Saxena v. Union of India (2019) 2 SCC 703", rule: "Strict privacy safeguards and identity non-disclosure for sexual offense survivors." }
+          { case: "Lalit Kumar Jain v. Union of India (2021) 9 SCC 321", rule: "Approval of resolution plan for corporate debtor does not discharge personal guarantors." },
+          { case: "Dilip B. Jiwrajka v. Union of India (2024) 5 SCC 435", rule: "Section 95 interim moratorium operates automatically upon application filing." },
+          { case: "SBI v. V. Ramakrishnan (2018) 17 SCC 394", rule: "Section 14 moratorium on corporate debtor does not extend to personal guarantors; governed by Section 96." }
         ]
       },
       agents: {
-        title: "statutory complaint escalation & sp tracker",
-        subtitle: "tracks 14-day statutory timeline for preliminary inquiry",
+        title: "personal asset exclusion & double-dipping auditor",
+        subtitle: "statutory asset segregation under section 79(14)",
         log: [
-          "[AGENT: citizen-shield] monitoring complaint submitted to SHO...",
-          "[ALERT] 14-day window under Section 173(3) expired without communication.",
-          "[STATUS] Section 173(4) escalation petition to District SP prepared."
+          "[AGENT: guarantor-shield] auditing debtor personal balance sheet...",
+          "[EXCLUSION] primary residential property & personal belongings segregated.",
+          "[CHECK] creditor recovery from corporate debtor: credited against guarantee balance.",
+          "[STATUS] liability ringfenced; Section 96 moratorium active."
         ]
       },
       skills: {
-        title: "section 173(4) BNSS sp escalation petition generator",
-        subtitle: "generates formal grievance bundle for police superintendent",
-        command: "hayagriva run citizen-complaint --type 'cyber-financial-fraud' --loss '450000'",
-        result: "generated 6-page statutory representation package with proof of dispatch."
+        title: "statutory statement of affairs & discharge kit generator",
+        subtitle: "procedural Part III task runner • sections 95-119",
+        command: "hayagriva run guarantor-affairs --entity 'Promoter-Guarantor' --debts 120cr --seal udin",
+        result: "generated 16-page Form A Statement of Affairs and interim moratorium filing kit."
       },
       chambers: {
         chats: {
-          query: "what can a victim do if the local police station refuses to file an FIR?",
-          reply: "under section 173(4) bnss, send substance of information by registered post/email to the Superintendent of Police. if investigation is still not ordered, file a private complaint before the Judicial Magistrate under Section 223 BNSS."
+          query: "does interim moratorium under Section 96 stay ongoing SARFAESI proceedings against personal property?",
+          reply: "yes. under Section 96(1)(b), upon filing an application under Section 94 or 95, any legal action or proceeding pending in respect of any debt is deemed to be stayed, and creditors cannot initiate fresh actions against the guarantor's property until admission."
         },
         drafts: {
-          doc: "section 173(4) sp representation & section 223 magistrate complaint",
-          pages: "16 pages • pdf & docx • citizen legal remedy kit",
-          ref: "sections 173(4) & 223, bnss 2023"
+          doc: "section 94/95 interim moratorium petition & statement of affairs",
+          pages: "18 pages • pdf & docx • complete filing kit",
+          ref: "sections 94, 95 & 105, ibc 2016"
         },
         audits: {
-          title: "statutory victim grievance filing & delivery ledger seal",
-          udin: "26093160OPENBNS505",
-          seal: "VERIFIED STATUTORY SEAL",
-          status: "dispatched with postal tracking and statutory 14-day compliance clock."
+          title: "personal guarantor discharge & debt extinction certificate",
+          udin: "26093160OPENIBC888",
+          seal: "VERIFIED GREEN SEAL",
+          status: "verified under Section 119 with CIBIL registry cleansing documentation."
         }
       }
     }
   };
 
   const SUBDOMAIN_INTAKE_CONFIGS = {
-    investigators: {
-      title: "Register Investigation Mandate",
-      subtitle: "Register an FIR investigation, Section 105 videography review, or charge-sheet vetting mandate on the BNS radar.",
-      badge: "POLICE INVESTIGATION",
-      field1: "Police Station & Jurisdictional Commissionerate",
-      f1p: "e.g. Connaught Place Police Station • Cyber Cell",
-      field2: "FIR Number & Statutory BNS Sections",
-      f2p: "e.g. FIR No. 142/2024 • Sections 309, 318, 324 BNS",
-      field3: "Investigating Officer (IO) Official Gov Email",
-      f3p: "e.g. io.cyber@delhipolice.gov.in",
-      btn: "Register Investigation on Radar"
+    investors: {
+      title: "Submit an Opportunity",
+      subtitle: "List a CIRP Form G, distressed asset, or strategic buyout mandate on the Pan-India Statutory Radar.",
+      badge: "INVESTOR ACQUISITIONS",
+      field1: "Corporate Debtor / Asset Target Name",
+      f1p: "e.g. Essar Power Gujarat Limited",
+      field2: "NCLT Bench & Estimated Enterprise Value (INR Cr)",
+      f2p: "e.g. NCLT Ahmedabad • ₹1,850 Cr",
+      field3: "Lead Acquirer / Restructuring Fund Email",
+      f3p: "e.g. deals@special-situations.in",
+      btn: "Publish Opportunity to Radar"
     },
-    prosecutors: {
-      title: "Submit Prosecution Docket",
-      subtitle: "Record Section 111 organized crime sanction request, bail opposition brief, or trial advisory mandate.",
-      badge: "DIRECTORATE OF PROSECUTION",
-      field1: "Court / Special Bench & Case Title",
-      f1p: "e.g. Special Court for Organized Crime • State v. Syndicate A",
-      field2: "Case Record Number & Target Offenses",
-      f2p: "e.g. CC/312/2024 • Section 111 BNS / MCOCA",
-      field3: "Special Public Prosecutor (SPP) Contact Email",
-      f3p: "e.g. spp.cyber@prosecution.gov.in",
-      btn: "Register Prosecution Docket"
+    creditors: {
+      title: "Submit Proof of Claim",
+      subtitle: "Record institutional debt exposure, Form B/C statutory claims, or secondary credit pool participation.",
+      badge: "CREDITOR RECOVERY",
+      field1: "Corporate Debtor Name & Credit Facility",
+      f1p: "e.g. Jaypee Infratech • Consortium Term Loan Facility B",
+      field2: "Admitted Claim Amount & Class (INR Cr)",
+      f2p: "e.g. ₹420.0 Cr • Secured Financial Creditor (CoC)",
+      field3: "Lead Bank / ARC Institutional Email",
+      f3p: "e.g. recovery.agm@sbi.co.in",
+      btn: "Register Claim on IBC Ledger"
     },
-    advocates: {
-      title: "Register Defense Brief",
-      subtitle: "Log Section 479 undertrial bail petition, Section 528 quashing brief, or emergency liberty appeal.",
-      badge: "CRIMINAL DEFENSE BAR",
-      field1: "Accused Name & Judicial Custody Period",
-      f1p: "e.g. Ramesh Kumar • 14 Months Custody (Jail No. 4 Tihar)",
-      field2: "Court Bench & FIR Case Number",
-      f2p: "e.g. Delhi High Court • Bail Appln 1482/2024 (FIR 89/2024)",
-      field3: "Defense Counsel Bar Registration / Email",
-      f3p: "e.g. counsel@defensechambers.in",
-      btn: "Submit Defense Brief"
+    professionals: {
+      title: "List CIRP Form G / Asset",
+      subtitle: "Broadcast statutory Form G invitation for Expression of Interest across 46 registries.",
+      badge: "INSOLVENCY MANDATES",
+      field1: "Corporate Debtor under CIRP",
+      f1p: "e.g. Uttam Galva Steels Limited",
+      field2: "NCLT Bench & Case Order Reference",
+      f2p: "e.g. NCLT Mumbai • CP(IB) 1245/MB/2023",
+      field3: "Insolvency Professional IBBI Reg Number",
+      f3p: "e.g. IBBI/IPA-001/IP-P00845/2017-18",
+      btn: "Broadcast Statutory Form G"
     },
-    forensics: {
-      title: "Register Forensic Evidence Mandate",
-      subtitle: "Submit telecom CDR triangulation docket, Section 63 BSA certificate, or FSL report technical scrutiny.",
-      badge: "DIGITAL FORENSICS LAB",
-      field1: "Target Device / Forensic Dataset Description",
-      f1p: "e.g. Hikvision 16-Channel DVR & 400K CDR Logs",
-      field2: "Forensic Laboratory / Bench Case Number",
-      f2p: "e.g. CFSL/DIG/2024/048 • Sessions Case 112/2024",
-      field3: "Forensic Examiner Accreditation ID / Email",
-      f3p: "e.g. examiner@forensicslab.in",
-      btn: "Register Forensic Mandate"
+    valuers: {
+      title: "Submit Valuation Mandate",
+      subtitle: "Register statutory Regulation 35 fair value & liquidation value assignment with Green Seal.",
+      badge: "REGISTERED VALUERS",
+      field1: "Corporate Debtor & Valuation Asset Class",
+      f1p: "e.g. Alok Industries • Plant & Machinery",
+      field2: "NCLT Bench & Engagement Stage",
+      f2p: "e.g. NCLT Ahmedabad • CIRP Regulation 35(1)",
+      field3: "Registered Valuer (RV) IBBI Reg Number",
+      f3p: "e.g. IBBI/RV/02/2019/11245",
+      btn: "Register Valuation Mandate"
     },
-    citizens: {
-      title: "Submit Grievance / Remedy Request",
-      subtitle: "File a Zero FIR non-registration grievance, SP representation under Section 173(4), or victim compensation claim.",
-      badge: "CITIZEN REMEDY GATEWAY",
-      field1: "Complainant Name & Incident Police Station",
-      f1p: "e.g. Aditi Sharma • Cyber Crime PS Connaught Place",
-      field2: "Grievance Category & Financial / Physical Loss",
-      f2p: "e.g. Cyber Financial Fraud • ₹4.5 Lakh unauthorized debit",
-      field3: "Complainant Contact Email / Mobile",
-      f3p: "e.g. citizen@example.com • 98765-43210",
-      btn: "Submit Statutory Representation"
+    guarantors: {
+      title: "Submit Settlement Proposal",
+      subtitle: "Submit Section 94/95 personal guarantee debt compromise or interim moratorium protection.",
+      badge: "PERSONAL GUARANTORS",
+      field1: "Corporate Debtor & Guarantee Facility",
+      f1p: "e.g. Corporate Guarantee for ₹280 Cr Working Capital Loan",
+      field2: "Lead Creditor & NCLT Part III Case Reference",
+      f2p: "e.g. Punjab National Bank • Sec 95 Notice No. 441/2024",
+      field3: "Authorized Counsel / Guarantor Contact Email",
+      f3p: "e.g. legal@promoterchambers.in",
+      btn: "Submit Settlement Brief"
     }
   };
 
   const PROFESSIONAL_INTAKE_CONFIG = {
-    title: "Empanel Criminal Justice Practice",
-    subtitle: "Register a criminal defense counsel chamber, forensic science examiner, or specialized prosecution advisor on the BNS map.",
+    title: "Empanel Insolvency Practice",
+    subtitle: "Register an IBBI Insolvency Professional, Registered Valuer (RV), or NCLT counsel chamber on the IBC practitioner map.",
     badge: "PRACTITIONER DIRECTORY",
-    field1: "Lead Counsel / Examiner Name & Chamber / Firm",
-    f1p: "e.g. Adv. Siddharth Luthra • Chambers of Criminal Defense",
-    field2: "Bar Council / FSL Examiner ID & Primary Court",
-    f2p: "e.g. D/142/1998 • Supreme Court & Delhi High Court",
+    field1: "Lead Practitioner Name & Chamber / Firm",
+    f1p: "e.g. Adv. R. K. Bansal • Bansal & Associates LLP",
+    field2: "IBBI Registration No. & Primary NCLT Bench",
+    f2p: "e.g. IBBI/IP-001/IP-P00912/2021-22 • New Delhi",
     field3: "Official Practice Contact Email",
-    f3p: "e.g. chambers@defensechambers.in",
+    f3p: "e.g. chambers@bansallaw.in",
     btn: "Submit Empanelment Brief"
   };
 
@@ -722,7 +724,7 @@
   ];
 
   // ─── 2. STATE ───
-  let currentSubdomain = 'investigators';
+  let currentSubdomain = 'investors';
   let activeMode = 'assets'; // 'assets' or 'professionals'
   let modeCounts = { assets: null, professionals: null };
   let rawItems = [];
@@ -856,23 +858,26 @@
   function detectSubdomain() {
     const pathParts = window.location.pathname.split('/').filter(Boolean);
     const firstPart = pathParts[0];
-    const match = SUBDOMAINS.find(s => s.key === firstPart);
+    const match = SUBDOMAINS.find(s => s.key === firstPart || s.label === firstPart);
     if (match) return match.key;
     const urlParams = new URLSearchParams(window.location.search);
     const param = urlParams.get('subdomain');
-    if (param && SUBDOMAINS.some(s => s.key === param)) return param;
-    return 'investigators';
+    if (param && (SUBDOMAINS.some(s => s.key === param || s.label === param))) {
+      const pMatch = SUBDOMAINS.find(s => s.key === param || s.label === param);
+      return pMatch.key;
+    }
+    return 'investors';
   }
 
   function setSubdomain(subKey, { syncUrl = true } = {}) {
-    const config = SUBDOMAINS.find(s => s.key === subKey) || SUBDOMAINS[0];
+    const config = SUBDOMAINS.find(s => s.key === subKey) || SUBDOMAINS[3];
     currentSubdomain = config.key;
-    const oppWord = config.oppLabel ? config.oppLabel.replace(' radar', '') : currentSubdomain;
+    const oppWord = config.oppLabel ? config.oppLabel.replace(' opportunities', '') : currentSubdomain;
 
     // Header Updates
-    brandTitleText.textContent = `bns . ${config.label}`;
+    brandTitleText.textContent = `ibc . ${config.label}`;
     navOpportunities.textContent = config.oppLabel;
-    document.title = `bns . ${config.label} | Sovereign Criminal Jurisprudence Radar`;
+    document.title = `ibc . ${config.label} | Pan-India Statutory Radar`;
 
     // Megamenu labels in header
     intelligenceLabel.textContent = 'process agents';
@@ -1005,7 +1010,7 @@
   let calnodeScriptPromise = null;
 
   function getSelectedConsultation() {
-    const group = DOMAIN_CONSULTATIONS[currentSubdomain] || DOMAIN_CONSULTATIONS.investigators;
+    const group = DOMAIN_CONSULTATIONS[currentSubdomain] || DOMAIN_CONSULTATIONS.investors;
     return group.consultations[selectedConsultationIndex] || group.consultations[0];
   }
 
@@ -1713,7 +1718,7 @@
           </h3>
           <p style="font-size:12px;color:#64748b;margin-bottom:16px;">
             ${isProMode
-              ? 'Your practice empanelment request has been logged on the BNS practitioner directory for verification.'
+              ? 'Your practice empanelment request has been logged on the IBC practitioner directory for verification.'
               : 'Your distressed opportunity submission has been logged on the master ledger for statutory inquest.'}
           </p>
           <div style="background:#f8fafc;border:1px solid #e2e8f0;padding:12px;border-radius:12px;max-width:240px;margin:0 auto 18px;font-family:monospace;font-size:12px;">
@@ -1962,13 +1967,13 @@
   function syncModeCounts() {
     if (modeAssetsBtn) {
       modeAssetsBtn.textContent = modeCounts.assets === null
-        ? 'police stations'
-        : `police stations (${modeCounts.assets})`;
+        ? 'Insolvent Assets'
+        : `Insolvent Assets (${modeCounts.assets})`;
     }
     if (modeProfessionalsBtn) {
       modeProfessionalsBtn.textContent = modeCounts.professionals === null
-        ? 'professionals map'
-        : `professionals map (${modeCounts.professionals})`;
+        ? 'Professionals Map'
+        : `Professionals Map (${modeCounts.professionals})`;
     }
   }
 
@@ -4392,77 +4397,83 @@
     const forumAskTriggerBtn = document.getElementById('forum-ask-trigger-btn');
 
     async function executeLightRAGQuery() {
-      if (!answersQueryInput || !answersLiveResult) return;
+      if (!answersQueryInput) return;
       const q = answersQueryInput.value.trim();
       if (!q) {
         answersQueryInput.focus();
         return;
       }
 
-      answersLiveResult.style.display = 'block';
-      answersLiveResult.innerHTML = `
-        <div style="display:flex;align-items:center;gap:10px;padding:12px 14px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;font-size:13px;color:#166534;">
-          <svg style="width:16px;height:16px;animation:spin 1s linear infinite;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
-          <span>Querying Sovereign Knowledge Graph for statutory synthesis...</span>
-        </div>
-      `;
+      // Authentication check: User must be signed in to submit questions
+      const user = window.currentUser || (function() {
+        try {
+          const u = localStorage.getItem('openibc_user') || localStorage.getItem('agentic_portal_user');
+          return u ? JSON.parse(u) : null;
+        } catch (e) { return null; }
+      })();
+
+      if (!user) {
+        if (typeof openAuthModal === 'function') {
+          openAuthModal('signin');
+        } else {
+          const authOverlay = document.getElementById('auth-modal-overlay');
+          if (authOverlay) authOverlay.style.display = 'flex';
+        }
+        alert('Authentication required: Please sign in or register to ask a statutory question.');
+        return;
+      }
+
+      if (answersLiveResult) {
+        answersLiveResult.style.display = 'block';
+        answersLiveResult.innerHTML = `
+          <div style="display:flex;align-items:center;gap:10px;padding:12px 14px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;font-size:13px;color:#166534;">
+            <svg style="width:16px;height:16px;animation:spin 1s linear infinite;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+            <span>Publishing question &amp; synthesizing statutory graph response...</span>
+          </div>
+        `;
+      }
 
       try {
-        const res = await fetch('/api/answers/query', {
+        const res = await fetch('/api/forum/questions', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ query: q, mode: 'mix' })
+          body: JSON.stringify({
+            title: q,
+            content: `Statutory inquiry submitted to sovereign LightRAG graph: "${q}".`,
+            stakeholder_track: currentForumTrack === 'all' ? 'investors' : currentForumTrack,
+            author_name: user.name || user.username || user.e_mail || user.email || 'Practitioner',
+            author_role: user.role || user.custom_role || 'practitioner',
+            workspace: 'bns'
+          })
         });
         const data = await res.json();
 
-        if (!data.success) {
+        if (!data.success && !data.question) {
           throw new Error(data.error || 'Statutory query failed');
         }
 
-        const refs = data.references || [];
-        answersLiveResult.innerHTML = `
-          <div style="background:#ffffff;border:1px solid #cbd5e1;border-radius:8px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,0.05);">
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #f1f5f9;">
-              <div style="display:flex;align-items:center;gap:6px;">
-                <span class="pulse-dot emerald" style="width:8px;height:8px;background:#10b981;border-radius:50%;display:inline-block;"></span>
-                <span style="font-size:11px;font-weight:700;letter-spacing:0.5px;color:#059669;text-transform:uppercase;">
-                  Sovereign Graph Precedent • ${escapeHTML(data.workspace || 'Statutory')}
-                </span>
-              </div>
-              <button type="button" id="answers-result-close-btn" style="background:none;border:none;color:#94a3b8;font-size:16px;cursor:pointer;">&times;</button>
-            </div>
-            
-            <div style="font-size:14px;color:#1e293b;line-height:1.65;margin-bottom:14px;">
-              ${data.answer_html || escapeHTML(data.answer)}
-            </div>
+        // Clean up input & live box
+        answersQueryInput.value = '';
+        if (answersLiveResult) {
+          answersLiveResult.style.display = 'none';
+        }
 
-            ${refs.length > 0 ? `
-              <div style="padding-top:10px;border-top:1px dashed #e2e8f0;">
-                <div style="font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;margin-bottom:6px;">Verified Citations & Sources</div>
-                <div style="display:flex;flex-wrap:wrap;gap:6px;">
-                  ${refs.map(r => `
-                    <span style="display:inline-flex;align-items:center;gap:4px;background:#f1f5f9;border:1px solid #e2e8f0;padding:3px 8px;border-radius:4px;font-size:11px;color:#475569;">
-                      <svg style="width:10px;height:10px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                      ${escapeHTML(r.file_path || r.reference_id)}
-                    </span>
-                  `).join('')}
-                </div>
-              </div>
-            ` : ''}
-          </div>
-        `;
+        // Refresh forum feed so the new question is permanently listed
+        await loadForumQuestions(currentForumTrack);
 
-        const closeBtn = document.getElementById('answers-result-close-btn');
-        if (closeBtn) {
-          closeBtn.onclick = () => { answersLiveResult.style.display = 'none'; };
+        // Open newly created statutory thread directly
+        if (data.question && data.question.slug) {
+          loadQuestionDetail(data.question.slug);
         }
 
       } catch (err) {
-        answersLiveResult.innerHTML = `
-          <div style="padding:12px 14px;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;font-size:12.5px;color:#991b1b;">
-            <strong>Query Error:</strong> ${escapeHTML(err.message)}
-          </div>
-        `;
+        if (answersLiveResult) {
+          answersLiveResult.innerHTML = `
+            <div style="padding:12px 14px;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;font-size:12.5px;color:#991b1b;">
+              <strong>Query Error:</strong> ${escapeHTML(err.message)}
+            </div>
+          `;
+        }
       }
     }
 
@@ -4485,6 +4496,22 @@
     if (forumAskTriggerBtn) {
       forumAskTriggerBtn.addEventListener('click', (e) => {
         e.preventDefault();
+        const user = window.currentUser || (function() {
+          try {
+            const u = localStorage.getItem('openibc_user') || localStorage.getItem('agentic_portal_user');
+            return u ? JSON.parse(u) : null;
+          } catch (e) { return null; }
+        })();
+        if (!user) {
+          if (typeof openAuthModal === 'function') {
+            openAuthModal('signin');
+          } else {
+            const authOverlay = document.getElementById('auth-modal-overlay');
+            if (authOverlay) authOverlay.style.display = 'flex';
+          }
+          alert('Authentication required: Please sign in or register to ask a statutory question.');
+          return;
+        }
         if (answersQueryInput) {
           answersQueryInput.focus();
           answersQueryInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -5113,7 +5140,7 @@
             dbTelemetry.style.color = data.telemetry.db === 'ok' ? '#059669' : '#b45309';
           }
           if (calnodeTelemetry) {
-            calnodeTelemetry.textContent = 'active (online)';
+            calnodeTelemetry.textContent = 'active (:3000)';
             calnodeTelemetry.style.color = '#059669';
           }
           if (smtpTelemetry) {

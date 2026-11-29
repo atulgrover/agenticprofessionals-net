@@ -9,6 +9,7 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"regexp"
 	"strings"
 	"time"
 )
@@ -194,15 +195,80 @@ func (s *ForumService) HandleLightRAGQuery(w http.ResponseWriter, r *http.Reques
 		return
 	}
 
-	htmlOutput := s.RenderMarkdown(upstreamResp.Response)
+	cleanResponse := stripReferences(upstreamResp.Response)
+	htmlOutput := s.RenderMarkdown(cleanResponse)
 
 	w.Header().Set("Content-Type", "application/json")
 	json.NewEncoder(w).Encode(LightRAGQueryResponse{
 		Success:    true,
 		Workspace:  workspace,
 		Query:      query,
-		Answer:     upstreamResp.Response,
+		Answer:     cleanResponse,
 		AnswerHTML: htmlOutput,
-		References: upstreamResp.References,
+		References: nil,
 	})
+}
+
+// stripReferences removes any trailing references block from LightRAG response
+func stripReferences(text string) string {
+	re := regexp.MustCompile(`(?is)(?:###?\s*references|##\s*references|(?:\n\s*)references:?).*$`)
+	return strings.TrimSpace(re.ReplaceAllString(text, ""))
+}
+
+// QueryLightRAGDirect executes a direct query to Azure LightRAG and returns clean text
+func (s *ForumService) QueryLightRAGDirect(ctx context.Context, query string, workspace string) (string, error) {
+	baseURL := strings.TrimRight(os.Getenv("LIGHTRAG_API_URL"), "/")
+	if baseURL == "" {
+		baseURL = "http://20.198.0.59"
+	}
+	if workspace == "" {
+		workspace = "ibc"
+	}
+
+	upstreamPayload := map[string]any{
+		"query":              query,
+		"mode":               "mix",
+		"workspace":          workspace,
+		"include_references": false,
+	}
+
+	payloadBytes, err := json.Marshal(upstreamPayload)
+	if err != nil {
+		return "", err
+	}
+
+	endpointURL := fmt.Sprintf("%s/query", baseURL)
+	httpReq, err := http.NewRequestWithContext(ctx, http.MethodPost, endpointURL, bytes.NewReader(payloadBytes))
+	if err != nil {
+		return "", err
+	}
+
+	httpReq.Header.Set("Content-Type", "application/json")
+	httpReq.Header.Set("LIGHTRAG-WORKSPACE", workspace)
+	if apiKey := os.Getenv("LIGHTRAG_API_KEY"); apiKey != "" {
+		httpReq.Header.Set("X-API-Key", apiKey)
+	}
+
+	client := &http.Client{Timeout: 90 * time.Second}
+	resp, err := client.Do(httpReq)
+	if err != nil {
+		return "", err
+	}
+	defer resp.Body.Close()
+
+	respBytes, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return "", err
+	}
+
+	if resp.StatusCode != http.StatusOK {
+		return "", fmt.Errorf("upstream error HTTP %d: %s", resp.StatusCode, string(respBytes))
+	}
+
+	var upstreamResp LightRAGUpstreamResponse
+	if err := json.Unmarshal(respBytes, &upstreamResp); err != nil {
+		return "", err
+	}
+
+	return stripReferences(upstreamResp.Response), nil
 }
