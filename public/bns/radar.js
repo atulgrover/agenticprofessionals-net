@@ -1569,6 +1569,28 @@
 
   // ─── 6. HAYAGRIVA DOWNLOAD MODAL ───
   function setupDownloadModal() {
+    // 5-second UI Debounce & Feedback on Header Download Icon
+    const navDownloadBtn = document.getElementById('nav-download-btn');
+    if (navDownloadBtn) {
+      let isDownloading = false;
+      navDownloadBtn.addEventListener('click', (e) => {
+        if (isDownloading) {
+          e.preventDefault();
+          return;
+        }
+        isDownloading = true;
+        const origTitle = navDownloadBtn.getAttribute('title') || '';
+        navDownloadBtn.setAttribute('title', 'downloading installer...');
+        const origHtml = navDownloadBtn.innerHTML;
+        navDownloadBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><polyline points="20 6 9 17 4 12"/></svg>`;
+        setTimeout(() => {
+          isDownloading = false;
+          navDownloadBtn.setAttribute('title', origTitle);
+          navDownloadBtn.innerHTML = origHtml;
+        }, 5000);
+      });
+    }
+
     if (dockDownloadTrigger) {
       dockDownloadTrigger.addEventListener('click', (e) => {
         e.stopPropagation();
