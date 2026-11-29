@@ -14,11 +14,11 @@
 
   // ─── 1. COMPREHENSIVE STAKEHOLDER DICTIONARIES ───
   const SUBDOMAINS = [
-    { key: 'creditors', label: 'creditors', oppLabel: 'recovery radar' },
-    { key: 'professionals', label: 'resoluters', oppLabel: 'mandate radar' },
-    { key: 'valuers', label: 'valuers', oppLabel: 'valuation radar' },
-    { key: 'investors', label: 'investors', oppLabel: 'acquisition radar' },
-    { key: 'guarantors', label: 'guarantors', oppLabel: 'exposure radar' }
+    { key: 'creditors', label: 'creditors', oppLabel: 'creditor radar' },
+    { key: 'professionals', label: 'resoluters', oppLabel: 'resoluter radar' },
+    { key: 'valuers', label: 'valuers', oppLabel: 'valuer radar' },
+    { key: 'investors', label: 'investors', oppLabel: 'investor radar' },
+    { key: 'guarantors', label: 'guarantors', oppLabel: 'guarantor radar' }
   ];
 
   const DOMAIN_CONSULTATIONS = {

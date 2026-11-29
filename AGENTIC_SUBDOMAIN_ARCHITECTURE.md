@@ -10,7 +10,7 @@
 The master platform is **Agentic Professionals** (`agenticprofessionals.net`). To remind users at all times that they are operating within the Agentic Professionals universe while exploring specialized practice hubs:
 - **Left Master Brand Breadcrumb:** Features the unicorn icon and `agentic professionals` brand link, followed by a subtle slash divider `/`, and the interactive domain practice hub button (`ibc . resoluters ⌄`, `ibc . investors ⌄`, etc.).
 - **Center Navigation:** 
-  1. **Dynamic Objective Radar:** Automatically adapts its title to the selected stakeholder persona (`acquisition radar`, `recovery radar`, `mandate radar`, `valuation radar`, `exposure radar`).
+  1. **Dynamic Objective Radar:** Automatically adapts its title to the selected stakeholder persona (`investor radar`, `creditor radar`, `resoluter radar`, `valuer radar`, `guarantor radar`).
   2. **Process Agents ⌄:** Heavy data room ingestion & Hayagriva sovereign desktop client.
   3. **Forensic Agents ⌄:** PUFE transaction audit & Calnode verified practitioner consultation.
   4. **Advisory Agents:** Instant statutory opinions & LightRAG Knowledge Graph Forum.
@@ -23,21 +23,21 @@ The master platform is **Agentic Professionals** (`agenticprofessionals.net`). T
 ### For Persona: `resoluters` (formerly `professionals`)
 ```text
 ┌────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
-│ [🦄] agentic professionals / ibc . resoluters ⌄    mandate radar        process agents ⌄     forensic agents ⌄    advisory agents  🛒  sign in │
+│ [🦄] agentic professionals / ibc . resoluters ⌄    resoluter radar      process agents ⌄     forensic agents ⌄    advisory agents  🛒  sign in │
 └────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
 ### For Persona: `investors`
 ```text
 ┌────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
-│ [🦄] agentic professionals / ibc . investors ⌄     acquisition radar    process agents ⌄     forensic agents ⌄    advisory agents  🛒  sign in │
+│ [🦄] agentic professionals / ibc . investors ⌄     investor radar       process agents ⌄     forensic agents ⌄    advisory agents  🛒  sign in │
 └────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
 ### For Persona: `creditors`
 ```text
 ┌────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
-│ [🦄] agentic professionals / ibc . creditors ⌄     recovery radar       process agents ⌄     forensic agents ⌄    advisory agents  🛒  sign in │
+│ [🦄] agentic professionals / ibc . creditors ⌄     creditor radar       process agents ⌄     forensic agents ⌄    advisory agents  🛒  sign in │
 └────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -47,11 +47,11 @@ The master platform is **Agentic Professionals** (`agenticprofessionals.net`). T
 
 | Stakeholder in Dropdown | Subdomain Label in Header | Tab 1: Dynamic Radar | Tab 2: Process Agents | Tab 3: Forensic Agents | Tab 4: Advisory Agents |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **`investors`** | **`ibc . investors ⌄`** | `acquisition radar` | `process agents ⌄` | `forensic agents ⌄` | `advisory agents` |
-| **`creditors`** | **`ibc . creditors ⌄`** | `recovery radar` | `process agents ⌄` | `forensic agents ⌄` | `advisory agents` |
-| **`resoluters`** *(Insolvency Professionals)* | **`ibc . resoluters ⌄`** | `mandate radar` | `process agents ⌄` | `forensic agents ⌄` | `advisory agents` |
-| **`valuers`** | **`ibc . valuers ⌄`** | `valuation radar` | `process agents ⌄` | `forensic agents ⌄` | `advisory agents` |
-| **`guarantors`** | **`ibc . guarantors ⌄`** | `exposure radar` | `process agents ⌄` | `forensic agents ⌄` | `advisory agents` |
+| **`investors`** | **`ibc . investors ⌄`** | `investor radar` | `process agents ⌄` | `forensic agents ⌄` | `advisory agents` |
+| **`creditors`** | **`ibc . creditors ⌄`** | `creditor radar` | `process agents ⌄` | `forensic agents ⌄` | `advisory agents` |
+| **`resoluters`** *(Insolvency Professionals)* | **`ibc . resoluters ⌄`** | `resoluter radar` | `process agents ⌄` | `forensic agents ⌄` | `advisory agents` |
+| **`valuers`** | **`ibc . valuers ⌄`** | `valuer radar` | `process agents ⌄` | `forensic agents ⌄` | `advisory agents` |
+| **`guarantors`** | **`ibc . guarantors ⌄`** | `guarantor radar` | `process agents ⌄` | `forensic agents ⌄` | `advisory agents` |
 
 ---
 
