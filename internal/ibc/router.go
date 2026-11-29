@@ -11,6 +11,7 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"path/filepath"
 	"strings"
 	"sync"
 	"time"
@@ -533,8 +534,21 @@ func NewRouter(database *sql.DB, staticDir string) http.Handler {
 			serveAppIndex(w, r)
 			return
 		}
-		setNoCache(w)
-		fs.ServeHTTP(shared.StaticResponseWriter{ResponseWriter: w}, r)
+		// If path corresponds to an existing static file, serve it directly
+		cleanPath := filepath.Clean(r.URL.Path)
+		filePath := filepath.Join(staticDir, cleanPath)
+		if fi, err := os.Stat(filePath); err == nil && !fi.IsDir() {
+			setNoCache(w)
+			fs.ServeHTTP(shared.StaticResponseWriter{ResponseWriter: w}, r)
+			return
+		}
+		// If it's an API request, do not fallback to HTML
+		if strings.HasPrefix(r.URL.Path, "/api/") || strings.HasPrefix(r.URL.Path, "/v1/") {
+			http.NotFound(w, r)
+			return
+		}
+		// Fallback for all other client-side SPA routes
+		serveAppIndex(w, r)
 	})
 
 	return mux
