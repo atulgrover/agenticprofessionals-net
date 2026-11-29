@@ -110,6 +110,22 @@ func InitDB() *sql.DB {
 			);
 			ALTER TABLE consultation_leads ADD COLUMN IF NOT EXISTS calnode_booking_id VARCHAR(120);
 			ALTER TABLE consultation_leads ADD COLUMN IF NOT EXISTS scheduled_at TIMESTAMP WITH TIME ZONE;
+
+			CREATE TABLE IF NOT EXISTS public.harness_downloads (
+				id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+				ip_address TEXT,
+				workspace TEXT NOT NULL DEFAULT 'home',
+				subdomain TEXT,
+				platform TEXT NOT NULL DEFAULT 'mac',
+				file_name TEXT NOT NULL DEFAULT 'Hayagriva-Setup-v2.4.dmg',
+				user_agent TEXT,
+				referrer TEXT,
+				downloaded_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc'::text, now())
+			);
+			CREATE INDEX IF NOT EXISTS idx_harness_downloads_workspace_date 
+				ON public.harness_downloads (workspace, downloaded_at DESC);
+			CREATE INDEX IF NOT EXISTS idx_harness_downloads_ip 
+				ON public.harness_downloads (ip_address, downloaded_at DESC);
 		`)
 		if err != nil {
 			log.Printf("[WARN] Failed to create consultation_leads table: %v\n", err)

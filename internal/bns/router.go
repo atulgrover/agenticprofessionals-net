@@ -384,6 +384,10 @@ func NewRouter(database *sql.DB, staticDir string) http.Handler {
 	// Calnode Scheduling Proxy
 	registerCalnodeProxy(mux)
 
+	// Desktop Harness Download Tracking & Analytics
+	mux.HandleFunc("/api/download/harness", shared.HandleHarnessDownload(db, staticDir, "bns"))
+	mux.HandleFunc("/api/download/stats", shared.HandleHarnessStats(db))
+
 	// Static files & SPA routes
 	fs := http.FileServer(http.Dir(staticDir))
 

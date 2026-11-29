@@ -1382,6 +1382,10 @@ func NewRouter(db *sql.DB, staticDir string) http.Handler {
 		json.NewEncoder(w).Encode(map[string]any{"success": true, "comment": newComment})
 	})
 
+	// Desktop Harness Download Tracking & Analytics
+	mux.HandleFunc("/api/download/harness", shared.HandleHarnessDownload(db, staticDir, "home"))
+	mux.HandleFunc("/api/download/stats", shared.HandleHarnessStats(db))
+
 	// Serve root static files
 	mux.HandleFunc("/answers", func(w http.ResponseWriter, r *http.Request) {
 		serveAppIndex(w, r)
