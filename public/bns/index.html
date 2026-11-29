@@ -147,10 +147,19 @@
       </ul>
     </nav>
 
-    <!-- 3. Actions Tray (Right): cart & profile -->
+    <!-- 3. Actions Tray (Right): download, cart & profile -->
     <div class="actions-tray">
+      <!-- Direct Desktop Harness Download Icon -->
+      <a href="/docs/Hayagriva-Setup-v2.4.dmg" download="Hayagriva-Setup-v2.4.dmg" class="catalog-nav-btn download-btn" id="nav-download-btn" title="download desktop harness (macOS .dmg)" aria-label="download desktop harness">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+      </a>
+
       <!-- Reports / Cart (Opens Dedicated Statutory Reports View) -->
-      <button type="button" class="catalog-nav-btn" id="nav-catalog-btn" title="purchased reports / cart" aria-label="cart" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;">
+      <button type="button" class="catalog-nav-btn cart-btn" id="nav-catalog-btn" title="purchased reports / cart" aria-label="cart">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;">
           <circle cx="8" cy="21" r="1"/>
           <circle cx="19" cy="21" r="1"/>
