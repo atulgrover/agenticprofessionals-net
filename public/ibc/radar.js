@@ -17,7 +17,6 @@
     { key: 'creditors', label: 'creditors', oppLabel: 'creditor radar' },
     { key: 'professionals', label: 'resoluters', oppLabel: 'resoluter radar' },
     { key: 'valuers', label: 'valuers', oppLabel: 'valuer radar' },
-    { key: 'investors', label: 'investors', oppLabel: 'investor radar' },
     { key: 'guarantors', label: 'guarantors', oppLabel: 'guarantor radar' }
   ];
 
@@ -866,11 +865,11 @@
       const pMatch = SUBDOMAINS.find(s => s.key === param || s.label === param);
       return pMatch.key;
     }
-    return 'investors';
+    return 'professionals';
   }
 
   function setSubdomain(subKey, { syncUrl = true } = {}) {
-    const config = SUBDOMAINS.find(s => s.key === subKey) || SUBDOMAINS[3];
+    const config = SUBDOMAINS.find(s => s.key === subKey) || SUBDOMAINS[1];
     currentSubdomain = config.key;
     const oppWord = config.oppLabel ? config.oppLabel.replace(' opportunities', '') : currentSubdomain;
 

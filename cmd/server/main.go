@@ -15,44 +15,42 @@ import (
 )
 
 // MultiHostRouter directs incoming requests to the appropriate domain handler
-// based on the HTTP Host header or custom override headers/parameters.
+// based on the HTTP Host header, PRIMARY_DOMAIN env var, or custom override headers/parameters.
 type MultiHostRouter struct {
-	home http.Handler
-	ibc  http.Handler
-	bns  http.Handler
+	home          http.Handler
+	ibc           http.Handler
+	bns           http.Handler
+	investorwatch http.Handler
+	creditorwatch http.Handler
+	lexai         http.Handler
+	primaryDomain string
 }
 
 func (m *MultiHostRouter) ServeHTTP(w http.ResponseWriter, r *http.Request) {
-	// 1. Direct portal path switchers: /bns, /ibc, /home
+	// 1. Direct portal path switchers
 	switch r.URL.Path {
 	case "/bns", "/bns/":
-		http.SetCookie(w, &http.Cookie{
-			Name:     "ap_portal",
-			Value:    "bns",
-			Path:     "/",
-			MaxAge:   86400 * 30, // 30 days
-			SameSite: http.SameSiteLaxMode,
-		})
+		http.SetCookie(w, &http.Cookie{Name: "ap_portal", Value: "bns", Path: "/", MaxAge: 86400 * 30, SameSite: http.SameSiteLaxMode})
 		http.Redirect(w, r, "/", http.StatusFound)
 		return
 	case "/ibc", "/ibc/":
-		http.SetCookie(w, &http.Cookie{
-			Name:     "ap_portal",
-			Value:    "ibc",
-			Path:     "/",
-			MaxAge:   86400 * 30,
-			SameSite: http.SameSiteLaxMode,
-		})
+		http.SetCookie(w, &http.Cookie{Name: "ap_portal", Value: "ibc", Path: "/", MaxAge: 86400 * 30, SameSite: http.SameSiteLaxMode})
+		http.Redirect(w, r, "/", http.StatusFound)
+		return
+	case "/investorwatch", "/investorwatch/", "/inc", "/inc/":
+		http.SetCookie(w, &http.Cookie{Name: "ap_portal", Value: "investorwatch", Path: "/", MaxAge: 86400 * 30, SameSite: http.SameSiteLaxMode})
+		http.Redirect(w, r, "/", http.StatusFound)
+		return
+	case "/creditorwatch", "/creditorwatch/":
+		http.SetCookie(w, &http.Cookie{Name: "ap_portal", Value: "creditorwatch", Path: "/", MaxAge: 86400 * 30, SameSite: http.SameSiteLaxMode})
+		http.Redirect(w, r, "/", http.StatusFound)
+		return
+	case "/lexai", "/lexai/":
+		http.SetCookie(w, &http.Cookie{Name: "ap_portal", Value: "lexai", Path: "/", MaxAge: 86400 * 30, SameSite: http.SameSiteLaxMode})
 		http.Redirect(w, r, "/", http.StatusFound)
 		return
 	case "/home", "/home/":
-		http.SetCookie(w, &http.Cookie{
-			Name:     "ap_portal",
-			Value:    "home",
-			Path:     "/",
-			MaxAge:   86400 * 30,
-			SameSite: http.SameSiteLaxMode,
-		})
+		http.SetCookie(w, &http.Cookie{Name: "ap_portal", Value: "home", Path: "/", MaxAge: 86400 * 30, SameSite: http.SameSiteLaxMode})
 		http.Redirect(w, r, "/", http.StatusFound)
 		return
 	}
@@ -62,7 +60,7 @@ func (m *MultiHostRouter) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		host = h
 	}
 
-	// 2. URL Query parameter override (?domain=ibc or ?domain=bns or ?domain=home)
+	// 2. URL Query parameter override (?domain=investorwatch|creditorwatch|lexai|ibc|bns|home)
 	if q := r.URL.Query().Get("domain"); q != "" {
 		http.SetCookie(w, &http.Cookie{
 			Name:     "ap_portal",
@@ -88,19 +86,29 @@ func (m *MultiHostRouter) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 
 	host = strings.ToLower(host)
 
-	// 4. If host is not an explicit subdomain, check cookie preference
-	isExplicitSubdomain := strings.HasPrefix(host, "ibc.") || strings.HasPrefix(host, "bns.") || host == "ibc" || host == "bns"
-	if !isExplicitSubdomain {
+	// 4. Explicit domain/subdomain detection
+	isExplicitHost := strings.HasPrefix(host, "ibc.") || host == "ibc" ||
+		strings.HasPrefix(host, "bns.") || host == "bns" ||
+		strings.Contains(host, "investorwatch") || strings.HasPrefix(host, "inc.") || host == "inc" ||
+		strings.Contains(host, "creditorwatch") ||
+		strings.Contains(host, "lexai")
+
+	if !isExplicitHost {
 		if c, err := r.Cookie("ap_portal"); err == nil && c.Value != "" {
-			host = c.Value
+			host = strings.ToLower(c.Value)
+		} else if m.primaryDomain != "" {
+			host = m.primaryDomain
 		}
 	}
 
 	// 5. Domain Dispatch:
-	// - ibc.agenticprofessionals.net / ibc.* -> IBC Practice Hub
-	// - bns.agenticprofessionals.net / bns.* -> BNS Criminal Law Hub
-	// - agenticprofessionals.net / www.* / fallback -> Root Gateway
 	switch {
+	case strings.Contains(host, "investorwatch") || strings.HasPrefix(host, "inc.") || host == "inc":
+		m.investorwatch.ServeHTTP(w, r)
+	case strings.Contains(host, "creditorwatch"):
+		m.creditorwatch.ServeHTTP(w, r)
+	case strings.Contains(host, "lexai"):
+		m.lexai.ServeHTTP(w, r)
 	case strings.HasPrefix(host, "ibc.") || host == "ibc":
 		m.ibc.ServeHTTP(w, r)
 	case strings.HasPrefix(host, "bns.") || host == "bns":
@@ -143,11 +151,20 @@ func main() {
 	homeHandler := home.NewRouter(db, resolveStaticDir("public/home"))
 	ibcHandler := ibc.NewRouter(db, resolveStaticDir("public/ibc"))
 	bnsHandler := bns.NewRouter(db, resolveStaticDir("public/bns"))
+	investorHandler := ibc.NewDomainRouter(db, resolveStaticDir("public/investorwatch"), "investorwatch", []string{"funds", "acquirers", "angels", "analysts", "investors"})
+	creditorHandler := ibc.NewDomainRouter(db, resolveStaticDir("public/creditorwatch"), "creditorwatch", []string{"financial", "operational", "homebuyers", "workmen", "statutory", "creditors", "claimants"})
+	lexaiHandler := ibc.NewDomainRouter(db, resolveStaticDir("public/lexai"), "lexai", []string{"debtors", "guarantors", "corporates", "citizens"})
+
+	primaryDomain := strings.ToLower(strings.TrimSpace(os.Getenv("PRIMARY_DOMAIN")))
 
 	masterRouter := &MultiHostRouter{
-		home: homeHandler,
-		ibc:  ibcHandler,
-		bns:  bnsHandler,
+		home:          homeHandler,
+		ibc:           ibcHandler,
+		bns:           bnsHandler,
+		investorwatch: investorHandler,
+		creditorwatch: creditorHandler,
+		lexai:         lexaiHandler,
+		primaryDomain: primaryDomain,
 	}
 
 	port := os.Getenv("PORT")
@@ -183,10 +200,13 @@ func main() {
 	log.Printf("[INFO] ================================================================")
 	log.Printf("[INFO] Agentic Professionals Multi-Domain Sovereign Engine")
 	log.Printf("[INFO] ================================================================")
-	log.Printf("[INFO] Unified Host Router listening on http://localhost%s\n", addr)
-	log.Printf("[INFO]   • Root Gateway:    http://agenticprofessionals.net (or localhost%s)\n", addr)
-	log.Printf("[INFO]   • IBC Hub:         http://ibc.agenticprofessionals.net (or ?domain=ibc)\n")
-	log.Printf("[INFO]   • BNS Hub:         http://bns.agenticprofessionals.net (or ?domain=bns)\n")
+	log.Printf("[INFO] Unified Host Router listening on http://localhost%s (PRIMARY_DOMAIN=%q)\n", addr, primaryDomain)
+	log.Printf("[INFO]   • Root Gateway:    http://agenticprofessionals.net (?domain=home)\n")
+	log.Printf("[INFO]   • InvestorWatch:   http://investorwatch.in (?domain=investorwatch)\n")
+	log.Printf("[INFO]   • CreditorWatch:   http://creditorwatch.in (?domain=creditorwatch)\n")
+	log.Printf("[INFO]   • LexAI:           http://lexai.in (?domain=lexai)\n")
+	log.Printf("[INFO]   • IBC Hub:         http://ibc.agenticprofessionals.net (?domain=ibc)\n")
+	log.Printf("[INFO]   • BNS Hub:         http://bns.agenticprofessionals.net (?domain=bns)\n")
 	log.Printf("[INFO] ================================================================")
 
 	if err := http.ListenAndServe(addr, masterRouter); err != nil {

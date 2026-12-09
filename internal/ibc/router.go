@@ -372,11 +372,17 @@ func registerCalnodeProxy(mux *http.ServeMux) {
 
 // NewRouter constructs and returns the IBC HTTP router.
 func NewRouter(database *sql.DB, staticDir string) http.Handler {
+	return NewDomainRouter(database, staticDir, "ibc", []string{"creditors", "professionals", "resoluters", "valuers", "guarantors"})
+}
+
+// NewDomainRouter constructs a vertical domain router sharing the IBC Go backend
+// with custom static assets, workspace telemetry, and stakeholder subdomains.
+func NewDomainRouter(database *sql.DB, staticDir string, workspace string, subdomains []string) http.Handler {
 	db = database
 	initReportOrdersDB()
 
 	if _, err := os.Stat(staticDir); os.IsNotExist(err) {
-		staticDir = "public/ibc"
+		staticDir = "public/" + workspace
 	}
 
 	mux := http.NewServeMux()
@@ -466,7 +472,7 @@ func NewRouter(database *sql.DB, staticDir string) http.Handler {
 	registerCalnodeProxy(mux)
 
 	// Desktop Harness Download Tracking & Analytics
-	mux.HandleFunc("/api/download/harness", shared.HandleHarnessDownload(db, staticDir, "ibc"))
+	mux.HandleFunc("/api/download/harness", shared.HandleHarnessDownload(db, staticDir, workspace))
 	mux.HandleFunc("/api/download/stats", shared.HandleHarnessStats(db))
 
 	// Static files & SPA routes
@@ -507,8 +513,7 @@ func NewRouter(database *sql.DB, staticDir string) http.Handler {
 	mux.HandleFunc("/admin", serveAppIndex)
 	mux.HandleFunc("/admin/", serveAppIndex)
 
-	// Subdomain routing for 5 stakeholder categories
-	subdomains := []string{"creditors", "investors", "professionals", "valuers", "guarantors"}
+	// Subdomain routing for stakeholder categories
 	for _, sub := range subdomains {
 		s := sub
 		mux.HandleFunc("/"+s, func(w http.ResponseWriter, r *http.Request) {
