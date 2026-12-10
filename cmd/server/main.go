@@ -202,9 +202,13 @@ func main() {
 			}()
 		}
 
-		startDevListener("3000", "Root Gateway", homeHandler)
-		startDevListener("3002", "IBC Practice Hub", ibcHandler)
-		startDevListener("3003", "BNS Criminal Law Hub", bnsHandler)
+		startDevListener("3000", "Hayagriva LLP (hayagriva.app)", homeHandler)
+		startDevListener("3002", "IBC Practice Hub (ibc)", ibcHandler)
+		startDevListener("3003", "BNS Criminal Law Hub (bns)", bnsHandler)
+		startDevListener("3004", "ProfessionalWatch (professionalwatch.in)", professionalHandler)
+		startDevListener("3005", "InvestorWatch (investorwatch.in)", investorHandler)
+		startDevListener("3006", "CreditorWatch (creditorwatch.in)", creditorHandler)
+		startDevListener("3007", "DebtorWatch (debtorwatch.in)", debtorHandler)
 	}
 
 	addr := ":" + port
