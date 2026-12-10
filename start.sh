@@ -51,3 +51,17 @@ echo "================================================================"
 echo "  Logs:   $LOG_FILE"
 echo "  Status: ./status.sh"
 echo "  Stop:   ./stop.sh"
+
+# Open all portal tabs in default browser on macOS (set NO_BROWSER=1 to skip)
+if [ "${NO_BROWSER:-0}" != "1" ] && command -v open >/dev/null 2>&1; then
+    echo ""
+    echo "Opening all portal tabs in browser..."
+    open \
+        "http://localhost:3000/" \
+        "http://localhost:3004/ip/" \
+        "http://localhost:3005/funds/" \
+        "http://localhost:3006/financial/" \
+        "http://localhost:3007/corporate/" \
+        "http://localhost:3002/professionals/" \
+        "http://localhost:3003/investigators/"
+fi
