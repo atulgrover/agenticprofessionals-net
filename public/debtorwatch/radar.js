@@ -12,12 +12,11 @@
     return;
   }
 
-  // ─── 1. COMPREHENSIVE LEXAI STAKEHOLDER DICTIONARIES ───
+  // ─── 1. COMPREHENSIVE DEBTORWATCH STAKEHOLDER DICTIONARIES ───
   const SUBDOMAINS = [
-    { key: 'debtors', label: 'debtors', oppLabel: 'debtor radar' },
-    { key: 'guarantors', label: 'guarantors', oppLabel: 'guarantor radar' },
-    { key: 'corporates', label: 'corporates', oppLabel: 'corporate radar' },
-    { key: 'citizens', label: 'citizens', oppLabel: 'citizen radar' }
+    { key: 'corporate', label: 'corporate', oppLabel: 'corporate radar' },
+    { key: 'msme', label: 'msme', oppLabel: 'msme radar' },
+    { key: 'guarantors', label: 'guarantors', oppLabel: 'guarantor radar' }
   ];
 
   const DOMAIN_CONSULTATIONS = {
@@ -857,15 +856,19 @@
   function detectSubdomain() {
     const pathParts = window.location.pathname.split('/').filter(Boolean);
     const firstPart = pathParts[0];
+    if (firstPart === 'debtors') return 'corporate';
+    if (firstPart === 'ppirp') return 'msme';
     const match = SUBDOMAINS.find(s => s.key === firstPart || s.label === firstPart);
     if (match) return match.key;
     const urlParams = new URLSearchParams(window.location.search);
     const param = urlParams.get('subdomain');
+    if (param === 'debtors') return 'corporate';
+    if (param === 'ppirp') return 'msme';
     if (param && (SUBDOMAINS.some(s => s.key === param || s.label === param))) {
       const pMatch = SUBDOMAINS.find(s => s.key === param || s.label === param);
       return pMatch.key;
     }
-    return 'debtors';
+    return 'corporate';
   }
 
   function setSubdomain(subKey, { syncUrl = true } = {}) {
@@ -874,9 +877,9 @@
     const oppWord = config.oppLabel ? config.oppLabel.replace(' opportunities', '') : currentSubdomain;
 
     // Header Updates
-    brandTitleText.textContent = `lexai . ${config.label}`;
+    brandTitleText.textContent = `debtor . ${config.label}`;
     navOpportunities.textContent = config.oppLabel;
-    document.title = `lexai.in | ${config.label} — Sovereign Legal Defense & Statutory Intelligence`;
+    document.title = `debtorwatch.in | ${config.label} — Corporate Debtors, MSMEs (PPIRP) & Personal Guarantors`;
 
     // Megamenu labels in header
     intelligenceLabel.textContent = 'process agents';
