@@ -17,7 +17,7 @@ if [ -f "$PID_FILE" ]; then
     rm -f "$PID_FILE"
 fi
 
-for PORT in 3000 3002 3003 3004 3005 3006 3007 8080; do
+for PORT in 3000 3001 3002 3003 3004 3005 3006 3007 8080; do
     PIDS=$(lsof -ti :"$PORT" 2>/dev/null || true)
     if [ -n "$PIDS" ]; then
         echo "Cleaning up port $PORT (PIDs: $PIDS)..."

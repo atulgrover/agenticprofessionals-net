@@ -8,7 +8,6 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/atulgrover/agenticprofessionals-net/internal/bns"
 	"github.com/atulgrover/agenticprofessionals-net/internal/home"
 	"github.com/atulgrover/agenticprofessionals-net/internal/ibc"
 	"github.com/atulgrover/agenticprofessionals-net/internal/shared"
@@ -17,45 +16,40 @@ import (
 // MultiHostRouter directs incoming requests to the appropriate domain handler
 // based on the HTTP Host header, PRIMARY_DOMAIN env var, or custom override headers/parameters.
 type MultiHostRouter struct {
-	home              http.Handler
-	ibc               http.Handler
-	bns               http.Handler
-	professionalwatch http.Handler
-	investorwatch     http.Handler
-	creditorwatch     http.Handler
-	debtorwatch       http.Handler
-	primaryDomain     string
+	app           http.Handler
+	spaces        http.Handler
+	professionals http.Handler
+	investors     http.Handler
+	creditors     http.Handler
+	debtors       http.Handler
+	primaryDomain string
 }
 
 func (m *MultiHostRouter) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	// 1. Direct portal path switchers
 	switch r.URL.Path {
-	case "/bns", "/bns/":
-		http.SetCookie(w, &http.Cookie{Name: "ap_portal", Value: "bns", Path: "/", MaxAge: 86400 * 30, SameSite: http.SameSiteLaxMode})
+	case "/app", "/app/":
+		http.SetCookie(w, &http.Cookie{Name: "ap_portal", Value: "app", Path: "/", MaxAge: 86400 * 30, SameSite: http.SameSiteLaxMode})
 		http.Redirect(w, r, "/", http.StatusFound)
 		return
-	case "/ibc", "/ibc/":
-		http.SetCookie(w, &http.Cookie{Name: "ap_portal", Value: "ibc", Path: "/", MaxAge: 86400 * 30, SameSite: http.SameSiteLaxMode})
+	case "/space", "/space/", "/spaces", "/spaces/":
+		http.SetCookie(w, &http.Cookie{Name: "ap_portal", Value: "space", Path: "/", MaxAge: 86400 * 30, SameSite: http.SameSiteLaxMode})
 		http.Redirect(w, r, "/", http.StatusFound)
 		return
-	case "/professionalwatch", "/professionalwatch/":
-		http.SetCookie(w, &http.Cookie{Name: "ap_portal", Value: "professionalwatch", Path: "/", MaxAge: 86400 * 30, SameSite: http.SameSiteLaxMode})
+	case "/professionals-portal", "/professionals-portal/":
+		http.SetCookie(w, &http.Cookie{Name: "ap_portal", Value: "professionals", Path: "/", MaxAge: 86400 * 30, SameSite: http.SameSiteLaxMode})
 		http.Redirect(w, r, "/", http.StatusFound)
 		return
-	case "/investorwatch", "/investorwatch/", "/inc", "/inc/":
-		http.SetCookie(w, &http.Cookie{Name: "ap_portal", Value: "investorwatch", Path: "/", MaxAge: 86400 * 30, SameSite: http.SameSiteLaxMode})
+	case "/investors-portal", "/investors-portal/":
+		http.SetCookie(w, &http.Cookie{Name: "ap_portal", Value: "investors", Path: "/", MaxAge: 86400 * 30, SameSite: http.SameSiteLaxMode})
 		http.Redirect(w, r, "/", http.StatusFound)
 		return
-	case "/creditorwatch", "/creditorwatch/":
-		http.SetCookie(w, &http.Cookie{Name: "ap_portal", Value: "creditorwatch", Path: "/", MaxAge: 86400 * 30, SameSite: http.SameSiteLaxMode})
+	case "/creditors-portal", "/creditors-portal/":
+		http.SetCookie(w, &http.Cookie{Name: "ap_portal", Value: "creditors", Path: "/", MaxAge: 86400 * 30, SameSite: http.SameSiteLaxMode})
 		http.Redirect(w, r, "/", http.StatusFound)
 		return
-	case "/debtorwatch", "/debtorwatch/":
-		http.SetCookie(w, &http.Cookie{Name: "ap_portal", Value: "debtorwatch", Path: "/", MaxAge: 86400 * 30, SameSite: http.SameSiteLaxMode})
-		http.Redirect(w, r, "/", http.StatusFound)
-		return
-	case "/home", "/home/":
-		http.SetCookie(w, &http.Cookie{Name: "ap_portal", Value: "home", Path: "/", MaxAge: 86400 * 30, SameSite: http.SameSiteLaxMode})
+	case "/debtors-portal", "/debtors-portal/":
+		http.SetCookie(w, &http.Cookie{Name: "ap_portal", Value: "debtors", Path: "/", MaxAge: 86400 * 30, SameSite: http.SameSiteLaxMode})
 		http.Redirect(w, r, "/", http.StatusFound)
 		return
 	}
@@ -65,7 +59,7 @@ func (m *MultiHostRouter) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		host = h
 	}
 
-	// 2. URL Query parameter override (?domain=investorwatch|creditorwatch|lexai|ibc|bns|home)
+	// 2. URL Query parameter override (?domain=app|space|professionals|investors|creditors|debtors)
 	if q := r.URL.Query().Get("domain"); q != "" {
 		http.SetCookie(w, &http.Cookie{
 			Name:     "ap_portal",
@@ -92,13 +86,12 @@ func (m *MultiHostRouter) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	host = strings.ToLower(host)
 
 	// 4. Explicit domain/subdomain detection
-	isExplicitHost := strings.HasPrefix(host, "ibc.") || host == "ibc" ||
-		strings.HasPrefix(host, "bns.") || host == "bns" ||
-		strings.Contains(host, "professionalwatch") ||
-		strings.Contains(host, "investorwatch") || strings.HasPrefix(host, "inc.") || host == "inc" ||
-		strings.Contains(host, "creditorwatch") ||
-		strings.Contains(host, "debtorwatch") ||
-		strings.Contains(host, "hayagriva.app")
+	isExplicitHost := strings.Contains(host, "hayagriva.space") || host == "space" || host == "spaces" ||
+		strings.HasPrefix(host, "professionals.") || host == "professionals" ||
+		strings.HasPrefix(host, "investors.") || host == "investors" ||
+		strings.HasPrefix(host, "creditors.") || host == "creditors" ||
+		strings.HasPrefix(host, "debtors.") || host == "debtors" ||
+		host == "hayagriva.app" || host == "www.hayagriva.app" || host == "app"
 
 	if !isExplicitHost {
 		if c, err := r.Cookie("ap_portal"); err == nil && c.Value != "" {
@@ -110,20 +103,18 @@ func (m *MultiHostRouter) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 
 	// 5. Domain Dispatch:
 	switch {
-	case strings.Contains(host, "professionalwatch"):
-		m.professionalwatch.ServeHTTP(w, r)
-	case strings.Contains(host, "investorwatch") || strings.HasPrefix(host, "inc.") || host == "inc":
-		m.investorwatch.ServeHTTP(w, r)
-	case strings.Contains(host, "creditorwatch"):
-		m.creditorwatch.ServeHTTP(w, r)
-	case strings.Contains(host, "debtorwatch"):
-		m.debtorwatch.ServeHTTP(w, r)
-	case strings.HasPrefix(host, "ibc.") || host == "ibc":
-		m.ibc.ServeHTTP(w, r)
-	case strings.HasPrefix(host, "bns.") || host == "bns":
-		m.bns.ServeHTTP(w, r)
+	case strings.Contains(host, "hayagriva.space") || host == "space" || host == "spaces":
+		m.spaces.ServeHTTP(w, r)
+	case strings.HasPrefix(host, "professionals.") || host == "professionals":
+		m.professionals.ServeHTTP(w, r)
+	case strings.HasPrefix(host, "investors.") || host == "investors":
+		m.investors.ServeHTTP(w, r)
+	case strings.HasPrefix(host, "creditors.") || host == "creditors":
+		m.creditors.ServeHTTP(w, r)
+	case strings.HasPrefix(host, "debtors.") || host == "debtors":
+		m.debtors.ServeHTTP(w, r)
 	default:
-		m.home.ServeHTTP(w, r)
+		m.app.ServeHTTP(w, r)
 	}
 }
 
@@ -156,26 +147,24 @@ func main() {
 		}
 	}()
 
-	// Instantiate Domain Handlers
-	homeHandler := home.NewRouter(db, resolveStaticDir("public/home"))
-	ibcHandler := ibc.NewRouter(db, resolveStaticDir("public/ibc"))
-	bnsHandler := bns.NewRouter(db, resolveStaticDir("public/bns"))
-	professionalHandler := ibc.NewDomainRouter(db, resolveStaticDir("public/professionalwatch"), "professionalwatch", []string{"ip", "valuers", "forensics", "ca", "cs", "advocates", "cma", "cyber", "arbitrators", "professionals", "resoluters"})
-	investorHandler := ibc.NewDomainRouter(db, resolveStaticDir("public/investorwatch"), "investorwatch", []string{"funds", "acquirers", "angels", "analysts", "investors"})
-	creditorHandler := ibc.NewDomainRouter(db, resolveStaticDir("public/creditorwatch"), "creditorwatch", []string{"financial", "operational", "homebuyers", "workmen", "statutory", "creditors", "claimants"})
-	debtorHandler := ibc.NewDomainRouter(db, resolveStaticDir("public/debtorwatch"), "debtorwatch", []string{"corporate", "msme", "guarantors", "debtors", "ppirp"})
+	// Instantiate 6 Active Domain Handlers (IBC & BNS archived for later review)
+	appHandler := ibc.NewDomainRouter(db, resolveStaticDir("public/app"), "hayagriva-app", []string{})
+	spacesHandler := home.NewRouter(db, resolveStaticDir("public/spaces"))
+	professionalsHandler := ibc.NewDomainRouter(db, resolveStaticDir("public/professionals"), "professionals", []string{"ip", "valuers", "forensics", "ca", "cs", "advocates", "cma", "cyber", "arbitrators", "professionals", "resoluters"})
+	investorsHandler := ibc.NewDomainRouter(db, resolveStaticDir("public/investors"), "investors", []string{"funds", "acquirers", "angels", "analysts", "investors"})
+	creditorsHandler := ibc.NewDomainRouter(db, resolveStaticDir("public/creditors"), "creditors", []string{"financial", "operational", "homebuyers", "workmen", "statutory", "creditors", "claimants"})
+	debtorsHandler := ibc.NewDomainRouter(db, resolveStaticDir("public/debtors"), "debtors", []string{"corporate", "msme", "guarantors", "debtors", "ppirp"})
 
 	primaryDomain := strings.ToLower(strings.TrimSpace(os.Getenv("PRIMARY_DOMAIN")))
 
 	masterRouter := &MultiHostRouter{
-		home:              homeHandler,
-		ibc:               ibcHandler,
-		bns:               bnsHandler,
-		professionalwatch: professionalHandler,
-		investorwatch:     investorHandler,
-		creditorwatch:     creditorHandler,
-		debtorwatch:       debtorHandler,
-		primaryDomain:     primaryDomain,
+		app:           appHandler,
+		spaces:        spacesHandler,
+		professionals: professionalsHandler,
+		investors:     investorsHandler,
+		creditors:     creditorsHandler,
+		debtors:       debtorsHandler,
+		primaryDomain: primaryDomain,
 	}
 
 	port := os.Getenv("PORT")
@@ -185,8 +174,7 @@ func main() {
 
 	isRender := os.Getenv("RENDER") != "" || os.Getenv("RENDER_SERVICE_ID") != ""
 
-	// In local dev mode (not Render), spawn dedicated backward-compatible listeners
-	// on ports 3000, 3002, 3003 in background goroutines if ports are available.
+	// In local dev mode (not Render), spawn dedicated listeners for all 6 active portals
 	if !isRender && os.Getenv("DISABLE_DEV_PORTS") != "true" {
 		startDevListener := func(portStr, name string, handler http.Handler) {
 			l, err := net.Listen("tcp", ":"+portStr)
@@ -202,25 +190,25 @@ func main() {
 			}()
 		}
 
-		startDevListener("3000", "Hayagriva LLP (hayagriva.app)", homeHandler)
-		startDevListener("3002", "IBC Practice Hub (ibc)", ibcHandler)
-		startDevListener("3003", "BNS Criminal Law Hub (bns)", bnsHandler)
-		startDevListener("3004", "ProfessionalWatch (professionalwatch.in)", professionalHandler)
-		startDevListener("3005", "InvestorWatch (investorwatch.in)", investorHandler)
-		startDevListener("3006", "CreditorWatch (creditorwatch.in)", creditorHandler)
-		startDevListener("3007", "DebtorWatch (debtorwatch.in)", debtorHandler)
+		startDevListener("3000", "Hayagriva Professionals LLP (hayagriva.app)", appHandler)
+		startDevListener("3001", "Hayagriva Spaces LLP (hayagriva.space)", spacesHandler)
+		startDevListener("3004", "Professionals (professionals.hayagriva.app)", professionalsHandler)
+		startDevListener("3005", "Investors (investors.hayagriva.app)", investorsHandler)
+		startDevListener("3006", "Creditors (creditors.hayagriva.app)", creditorsHandler)
+		startDevListener("3007", "Debtors (debtors.hayagriva.app)", debtorsHandler)
 	}
 
 	addr := ":" + port
 	log.Printf("[INFO] ================================================================")
-	log.Printf("[INFO] Agentic Professionals Multi-Domain Sovereign Engine")
+	log.Printf("[INFO] Hayagriva Two-LLP Multi-Domain Sovereign Engine")
 	log.Printf("[INFO] ================================================================")
 	log.Printf("[INFO] Unified Host Router listening on http://localhost%s (PRIMARY_DOMAIN=%q)\n", addr, primaryDomain)
-	log.Printf("[INFO]   • Hayagriva LLP:     https://hayagriva.app (?domain=home)\n")
-	log.Printf("[INFO]   • ProfessionalWatch: https://professionalwatch.in (?domain=professionalwatch)\n")
-	log.Printf("[INFO]   • InvestorWatch:     https://investorwatch.in (?domain=investorwatch)\n")
-	log.Printf("[INFO]   • CreditorWatch:     https://creditorwatch.in (?domain=creditorwatch)\n")
-	log.Printf("[INFO]   • DebtorWatch:       https://debtorwatch.in (?domain=debtorwatch)\n")
+	log.Printf("[INFO]   • Hayagriva LLP:     https://hayagriva.app (?domain=app)")
+	log.Printf("[INFO]   • Hayagriva Spaces:  https://hayagriva.space (?domain=space)")
+	log.Printf("[INFO]   • Professionals:     https://professionals.hayagriva.app (?domain=professionals)")
+	log.Printf("[INFO]   • Investors:         https://investors.hayagriva.app (?domain=investors)")
+	log.Printf("[INFO]   • Creditors:         https://creditors.hayagriva.app (?domain=creditors)")
+	log.Printf("[INFO]   • Debtors:           https://debtors.hayagriva.app (?domain=debtors)")
 	log.Printf("[INFO] ================================================================")
 
 	if err := http.ListenAndServe(addr, masterRouter); err != nil {

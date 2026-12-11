@@ -877,9 +877,9 @@
     const oppWord = config.oppLabel ? config.oppLabel.replace(' opportunities', '') : currentSubdomain;
 
     // Header Updates
-    brandTitleText.textContent = `creditor . ${config.label}`;
+    brandTitleText.textContent = `creditors . ${config.label}`;
     navOpportunities.textContent = config.oppLabel;
-    document.title = `creditorwatch.in | ${config.label} — Sovereign Recovery Radar`;
+    document.title = `creditors.hayagriva.app | ${config.label} — Sovereign Recovery Radar`;
 
     // Megamenu labels in header
     intelligenceLabel.textContent = 'process agents';

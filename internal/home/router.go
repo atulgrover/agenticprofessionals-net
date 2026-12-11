@@ -1036,7 +1036,7 @@ func filterFallbackProfessionals(role string) []Professional {
 // NewRouter creates an http.Handler for the root gateway (agenticprofessionals.net / www).
 func NewRouter(db *sql.DB, staticDir string) http.Handler {
 	if _, err := os.Stat(staticDir); os.IsNotExist(err) {
-		staticDir = "public/home"
+		staticDir = "public/spaces"
 	}
 
 	mux := http.NewServeMux()
@@ -1383,7 +1383,7 @@ func NewRouter(db *sql.DB, staticDir string) http.Handler {
 	})
 
 	// Desktop Harness Download Tracking & Analytics
-	mux.HandleFunc("/api/download/harness", shared.HandleHarnessDownload(db, staticDir, "home"))
+	mux.HandleFunc("/api/download/harness", shared.HandleHarnessDownload(db, staticDir, "hayagriva-space"))
 	mux.HandleFunc("/api/download/stats", shared.HandleHarnessStats(db))
 
 	// Serve root static files

@@ -12,12 +12,17 @@
     return;
   }
 
-  // ─── 1. COMPREHENSIVE INVESTORWATCH STAKEHOLDER DICTIONARIES ───
+  // ─── 1. COMPREHENSIVE PROFESSIONALWATCH STAKEHOLDER DICTIONARIES (9 REGULATED PROFESSIONALS) ───
   const SUBDOMAINS = [
-    { key: 'funds', label: 'funds', oppLabel: 'fund radar' },
-    { key: 'acquirers', label: 'acquirers', oppLabel: 'acquirer radar' },
-    { key: 'angels', label: 'angels', oppLabel: 'angel radar' },
-    { key: 'analysts', label: 'analysts', oppLabel: 'analyst radar' }
+    { key: 'ip', label: 'ip', oppLabel: 'ip radar' },
+    { key: 'valuers', label: 'valuers', oppLabel: 'valuer radar' },
+    { key: 'forensics', label: 'forensics', oppLabel: 'forensic radar' },
+    { key: 'ca', label: 'ca', oppLabel: 'ca radar' },
+    { key: 'cs', label: 'cs', oppLabel: 'cs radar' },
+    { key: 'advocates', label: 'advocates', oppLabel: 'advocate radar' },
+    { key: 'cma', label: 'cma', oppLabel: 'cma radar' },
+    { key: 'cyber', label: 'cyber', oppLabel: 'cyber radar' },
+    { key: 'arbitrators', label: 'arbitrators', oppLabel: 'arbitrator radar' }
   ];
 
   const DOMAIN_CONSULTATIONS = {
@@ -857,17 +862,17 @@
   function detectSubdomain() {
     const pathParts = window.location.pathname.split('/').filter(Boolean);
     const firstPart = pathParts[0];
-    if (firstPart === 'investors') return 'funds';
+    if (firstPart === 'professionals' || firstPart === 'resoluters') return 'ip';
     const match = SUBDOMAINS.find(s => s.key === firstPart || s.label === firstPart);
     if (match) return match.key;
     const urlParams = new URLSearchParams(window.location.search);
     const param = urlParams.get('subdomain');
-    if (param === 'investors') return 'funds';
+    if (param === 'professionals' || param === 'resoluters') return 'ip';
     if (param && (SUBDOMAINS.some(s => s.key === param || s.label === param))) {
       const pMatch = SUBDOMAINS.find(s => s.key === param || s.label === param);
       return pMatch.key;
     }
-    return 'funds';
+    return 'ip';
   }
 
   function setSubdomain(subKey, { syncUrl = true } = {}) {
@@ -876,9 +881,9 @@
     const oppWord = config.oppLabel ? config.oppLabel.replace(' opportunities', '') : currentSubdomain;
 
     // Header Updates
-    brandTitleText.textContent = `investor . ${config.label}`;
+    brandTitleText.textContent = `professionals . ${config.label}`;
     navOpportunities.textContent = config.oppLabel;
-    document.title = `investorwatch.in | ${config.label} — Sovereign Distressed & Capital Radar`;
+    document.title = `professionals.hayagriva.app | ${config.label} — Hayagriva Professionals`;
 
     // Megamenu labels in header
     intelligenceLabel.textContent = 'process agents';

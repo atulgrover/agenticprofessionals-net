@@ -12,17 +12,11 @@
     return;
   }
 
-  // ─── 1. COMPREHENSIVE PROFESSIONALWATCH STAKEHOLDER DICTIONARIES (9 REGULATED PROFESSIONALS) ───
+  // ─── 1. COMPREHENSIVE DEBTORWATCH STAKEHOLDER DICTIONARIES ───
   const SUBDOMAINS = [
-    { key: 'ip', label: 'ip', oppLabel: 'ip radar' },
-    { key: 'valuers', label: 'valuers', oppLabel: 'valuer radar' },
-    { key: 'forensics', label: 'forensics', oppLabel: 'forensic radar' },
-    { key: 'ca', label: 'ca', oppLabel: 'ca radar' },
-    { key: 'cs', label: 'cs', oppLabel: 'cs radar' },
-    { key: 'advocates', label: 'advocates', oppLabel: 'advocate radar' },
-    { key: 'cma', label: 'cma', oppLabel: 'cma radar' },
-    { key: 'cyber', label: 'cyber', oppLabel: 'cyber radar' },
-    { key: 'arbitrators', label: 'arbitrators', oppLabel: 'arbitrator radar' }
+    { key: 'corporate', label: 'corporate', oppLabel: 'corporate radar' },
+    { key: 'msme', label: 'msme', oppLabel: 'msme radar' },
+    { key: 'guarantors', label: 'guarantors', oppLabel: 'guarantor radar' }
   ];
 
   const DOMAIN_CONSULTATIONS = {
@@ -862,17 +856,19 @@
   function detectSubdomain() {
     const pathParts = window.location.pathname.split('/').filter(Boolean);
     const firstPart = pathParts[0];
-    if (firstPart === 'professionals' || firstPart === 'resoluters') return 'ip';
+    if (firstPart === 'debtors') return 'corporate';
+    if (firstPart === 'ppirp') return 'msme';
     const match = SUBDOMAINS.find(s => s.key === firstPart || s.label === firstPart);
     if (match) return match.key;
     const urlParams = new URLSearchParams(window.location.search);
     const param = urlParams.get('subdomain');
-    if (param === 'professionals' || param === 'resoluters') return 'ip';
+    if (param === 'debtors') return 'corporate';
+    if (param === 'ppirp') return 'msme';
     if (param && (SUBDOMAINS.some(s => s.key === param || s.label === param))) {
       const pMatch = SUBDOMAINS.find(s => s.key === param || s.label === param);
       return pMatch.key;
     }
-    return 'ip';
+    return 'corporate';
   }
 
   function setSubdomain(subKey, { syncUrl = true } = {}) {
@@ -881,9 +877,9 @@
     const oppWord = config.oppLabel ? config.oppLabel.replace(' opportunities', '') : currentSubdomain;
 
     // Header Updates
-    brandTitleText.textContent = `professional . ${config.label}`;
+    brandTitleText.textContent = `debtors . ${config.label}`;
     navOpportunities.textContent = config.oppLabel;
-    document.title = `professionalwatch.in | ${config.label} — Hayagriva Professionals`;
+    document.title = `debtors.hayagriva.app | ${config.label} — Corporate Debtors, MSMEs (PPIRP) & Personal Guarantors`;
 
     // Megamenu labels in header
     intelligenceLabel.textContent = 'process agents';
