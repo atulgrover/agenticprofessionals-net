@@ -18,7 +18,7 @@ import (
 type MultiHostRouter struct {
 	app           http.Handler
 	spaces        http.Handler
-	professionals http.Handler
+	practitioners http.Handler
 	investors     http.Handler
 	creditors     http.Handler
 	debtors       http.Handler
@@ -36,8 +36,8 @@ func (m *MultiHostRouter) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		http.SetCookie(w, &http.Cookie{Name: "ap_portal", Value: "space", Path: "/", MaxAge: 86400 * 30, SameSite: http.SameSiteLaxMode})
 		http.Redirect(w, r, "/", http.StatusFound)
 		return
-	case "/professionals-portal", "/professionals-portal/":
-		http.SetCookie(w, &http.Cookie{Name: "ap_portal", Value: "professionals", Path: "/", MaxAge: 86400 * 30, SameSite: http.SameSiteLaxMode})
+	case "/practitioners-portal", "/practitioners-portal/":
+		http.SetCookie(w, &http.Cookie{Name: "ap_portal", Value: "practitioners", Path: "/", MaxAge: 86400 * 30, SameSite: http.SameSiteLaxMode})
 		http.Redirect(w, r, "/", http.StatusFound)
 		return
 	case "/investors-portal", "/investors-portal/":
@@ -59,7 +59,7 @@ func (m *MultiHostRouter) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		host = h
 	}
 
-	// 2. URL Query parameter override (?domain=app|space|professionals|investors|creditors|debtors)
+	// 2. URL Query parameter override (?domain=app|space|practitioners|investors|creditors|debtors)
 	if q := r.URL.Query().Get("domain"); q != "" {
 		http.SetCookie(w, &http.Cookie{
 			Name:     "ap_portal",
@@ -87,7 +87,7 @@ func (m *MultiHostRouter) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 
 	// 4. Explicit domain/subdomain detection
 	isExplicitHost := strings.Contains(host, "hayagriva.space") || host == "space" || host == "spaces" ||
-		strings.HasPrefix(host, "professionals.") || host == "professionals" ||
+		strings.HasPrefix(host, "practitioners.") || host == "practitioners" ||
 		strings.HasPrefix(host, "investors.") || host == "investors" ||
 		strings.HasPrefix(host, "creditors.") || host == "creditors" ||
 		strings.HasPrefix(host, "debtors.") || host == "debtors" ||
@@ -105,8 +105,8 @@ func (m *MultiHostRouter) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	switch {
 	case strings.Contains(host, "hayagriva.space") || host == "space" || host == "spaces":
 		m.spaces.ServeHTTP(w, r)
-	case strings.HasPrefix(host, "professionals.") || host == "professionals":
-		m.professionals.ServeHTTP(w, r)
+	case strings.HasPrefix(host, "practitioners.") || host == "practitioners":
+		m.practitioners.ServeHTTP(w, r)
 	case strings.HasPrefix(host, "investors.") || host == "investors":
 		m.investors.ServeHTTP(w, r)
 	case strings.HasPrefix(host, "creditors.") || host == "creditors":
@@ -150,7 +150,7 @@ func main() {
 	// Instantiate 6 Active Domain Handlers (IBC & BNS archived for later review)
 	appHandler := ibc.NewDomainRouter(db, resolveStaticDir("public/app"), "hayagriva-app", []string{})
 	spacesHandler := home.NewRouter(db, resolveStaticDir("public/spaces"))
-	professionalsHandler := ibc.NewDomainRouter(db, resolveStaticDir("public/professionals"), "professionals", []string{"ip", "valuers", "forensics", "ca", "cs", "advocates", "cma", "cyber", "arbitrators", "professionals", "resoluters"})
+	practitionersHandler := ibc.NewDomainRouter(db, resolveStaticDir("public/practitioners"), "practitioners", []string{"ip", "valuers", "forensics", "ca", "cs", "advocates", "cma", "cyber", "arbitrators", "practitioners", "professionals", "resoluters"})
 	investorsHandler := ibc.NewDomainRouter(db, resolveStaticDir("public/investors"), "investors", []string{"funds", "acquirers", "angels", "analysts", "investors"})
 	creditorsHandler := ibc.NewDomainRouter(db, resolveStaticDir("public/creditors"), "creditors", []string{"financial", "operational", "homebuyers", "workmen", "statutory", "creditors", "claimants"})
 	debtorsHandler := ibc.NewDomainRouter(db, resolveStaticDir("public/debtors"), "debtors", []string{"corporate", "msme", "guarantors", "debtors", "ppirp"})
@@ -160,7 +160,7 @@ func main() {
 	masterRouter := &MultiHostRouter{
 		app:           appHandler,
 		spaces:        spacesHandler,
-		professionals: professionalsHandler,
+		practitioners: practitionersHandler,
 		investors:     investorsHandler,
 		creditors:     creditorsHandler,
 		debtors:       debtorsHandler,
@@ -192,7 +192,7 @@ func main() {
 
 		startDevListener("3000", "Hayagriva Professionals LLP (hayagriva.app)", appHandler)
 		startDevListener("3001", "Hayagriva Spaces LLP (hayagriva.space)", spacesHandler)
-		startDevListener("3004", "Professionals (professionals.hayagriva.app)", professionalsHandler)
+		startDevListener("3004", "Practitioners (practitioners.hayagriva.app)", practitionersHandler)
 		startDevListener("3005", "Investors (investors.hayagriva.app)", investorsHandler)
 		startDevListener("3006", "Creditors (creditors.hayagriva.app)", creditorsHandler)
 		startDevListener("3007", "Debtors (debtors.hayagriva.app)", debtorsHandler)
@@ -205,7 +205,7 @@ func main() {
 	log.Printf("[INFO] Unified Host Router listening on http://localhost%s (PRIMARY_DOMAIN=%q)\n", addr, primaryDomain)
 	log.Printf("[INFO]   • Hayagriva LLP:     https://hayagriva.app (?domain=app)")
 	log.Printf("[INFO]   • Hayagriva Spaces:  https://hayagriva.space (?domain=space)")
-	log.Printf("[INFO]   • Professionals:     https://professionals.hayagriva.app (?domain=professionals)")
+	log.Printf("[INFO]   • Practitioners:     https://practitioners.hayagriva.app (?domain=practitioners)")
 	log.Printf("[INFO]   • Investors:         https://investors.hayagriva.app (?domain=investors)")
 	log.Printf("[INFO]   • Creditors:         https://creditors.hayagriva.app (?domain=creditors)")
 	log.Printf("[INFO]   • Debtors:           https://debtors.hayagriva.app (?domain=debtors)")

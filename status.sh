@@ -4,7 +4,7 @@ echo "=== Hayagriva Two-LLP Suite Status ==="
 for ENTRY in \
     "3000:Hayagriva LLP (hayagriva.app):http://127.0.0.1:3000/" \
     "3001:Hayagriva Spaces (hayagriva.space):http://127.0.0.1:3001/" \
-    "3004:Professionals (professionals.hayagriva.app):http://127.0.0.1:3004/ip/" \
+    "3004:Practitioners (practitioners.hayagriva.app):http://127.0.0.1:3004/ip/" \
     "3005:Investors (investors.hayagriva.app):http://127.0.0.1:3005/funds/" \
     "3006:Creditors (creditors.hayagriva.app):http://127.0.0.1:3006/financial/" \
     "3007:Debtors (debtors.hayagriva.app):http://127.0.0.1:3007/corporate/" \

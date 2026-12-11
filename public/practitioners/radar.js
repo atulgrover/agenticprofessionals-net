@@ -881,9 +881,9 @@
     const oppWord = config.oppLabel ? config.oppLabel.replace(' opportunities', '') : currentSubdomain;
 
     // Header Updates
-    brandTitleText.textContent = `professionals . ${config.label}`;
+    brandTitleText.textContent = `practitioners . ${config.label}`;
     navOpportunities.textContent = config.oppLabel;
-    document.title = `professionals.hayagriva.app | ${config.label} — Hayagriva Professionals`;
+    document.title = `practitioners.hayagriva.app | ${config.label} — Hayagriva Professionals`;
 
     // Megamenu labels in header
     intelligenceLabel.textContent = 'process agents';
