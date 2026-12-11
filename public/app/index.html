@@ -511,7 +511,7 @@
     </section>
 
     <footer class="site-footer">
-      <span>&copy; 2026 Hayagriva Professionals LLP &bull; hayagriva.app</span>
+      <span>&copy; 2026 <a id="footer-link-pro" href="https://hayagriva.pro">Hayagriva Professionals LLP (hayagriva.pro)</a> &bull; hayagriva.app</span>
       <span>Looking for coworking cafes, AI research libraries &amp; meets? <a id="footer-link-spaces" href="https://www.hayagriva.space">Visit Hayagriva Spaces LLP (hayagriva.space) &rarr;</a></span>
     </footer>
   </main>
@@ -530,7 +530,8 @@
           'card-creditors': 'http://localhost:3006/financial/',
           'card-debtors': 'http://localhost:3007/corporate/',
           'nav-link-spaces': 'http://localhost:3001/',
-          'footer-link-spaces': 'http://localhost:3001/'
+          'footer-link-spaces': 'http://localhost:3001/',
+          'footer-link-pro': 'http://localhost:3008/'
         };
         Object.entries(map).forEach(([id, url]) => {
           const el = document.getElementById(id);

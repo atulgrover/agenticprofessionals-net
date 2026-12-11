@@ -14,6 +14,11 @@ bin/
 logs/
 *.log
 .pids/
+.server.pid
+
+# Desktop local bundles
+apps/
+brand-assets/
 
 # OS artifacts
 .DS_Store
